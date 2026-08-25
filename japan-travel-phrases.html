@@ -154,6 +154,23 @@
   .draw-btn:hover{ background:var(--shuiro-dark); }
   .draw-btn:active{ transform:scale(0.96); }
 
+  .replay-btn{
+    flex:0 0 auto;
+    background:transparent;
+    color:var(--kin);
+    border:1px solid var(--kin);
+    padding:10px 16px;
+    border-radius:20px;
+    font-family:'Noto Sans TC', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .replay-btn:hover{ background:rgba(201,162,39,0.14); }
+  .replay-btn:active{ transform:scale(0.96); }
+  .replay-btn:disabled{ opacity:0.35; cursor:not-allowed; }
+
   /* ---------- Search ---------- */
   .search-row{
     margin:0 0 18px;
@@ -368,6 +385,7 @@
       <div class="zh" lang="zh-Hant">點下方按鈕抽一句</div>
     </div>
     <button class="draw-btn" id="draw-btn" type="button">🎴 抽一句</button>
+    <button class="replay-btn" id="replay-btn" type="button" disabled>🔊 再聽一次</button>
   </div>
 
   <div class="search-row">
@@ -481,7 +499,9 @@
   const progressPct = document.getElementById('progress-pct');
   const progressFill = document.getElementById('progress-fill');
   const drawBtn = document.getElementById('draw-btn');
+  const replayBtn = document.getElementById('replay-btn');
   const drawContent = document.getElementById('draw-content');
+  let currentDraw = null;
 
   const speakerSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>';
 
@@ -595,9 +615,11 @@
 
   function drawPhrase(){
     const p = PHRASES[Math.floor(Math.random()*PHRASES.length)];
+    currentDraw = p;
     drawContent.querySelector('.ja').textContent = p.ja;
     drawContent.querySelector('.ro').textContent = p.ro;
     drawContent.querySelector('.zh').textContent = p.zh;
+    replayBtn.disabled = !canSpeak;
     if(canSpeak) speak(p.ja);
   }
 
@@ -606,6 +628,9 @@
     renderGrid();
   });
   drawBtn.addEventListener('click', drawPhrase);
+  replayBtn.addEventListener('click', () => {
+    if(currentDraw) speak(currentDraw.ja);
+  });
 
   (async function init(){
     await loadProgress();
