@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅日會話手帳｜Japan Travel Phrasebook</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root{
+    --indigo-900:#141f36;
+    --indigo-800:#1c2c4c;
+    --indigo-700:#28406b;
+    --washi:#f2ead8;
+    --washi-dim:#e2d5b8;
+    --shuiro:#bf3a2a;
+    --shuiro-dark:#963022;
+    --kin:#c9a227;
+    --ink:#1e2b46;
+    --mist:#9fb3c8;
+    --line-gr:#5b7c99;
+    --line-tr:#4c7a5e;
+    --line-dn:#c1712f;
+    --line-st:#3b5fa0;
+    --line-sh:#bf3a2a;
+    --line-sg:#b8952e;
+    --line-em:#a32b2b;
+    --line-all:#8a8578;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(255,255,255,0.05), transparent 60%),
+      var(--indigo-900);
+    color:var(--washi);
+    font-family:'Noto Sans TC', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  [lang="ja"]{ font-family:'Shippori Mincho', 'Noto Serif TC', serif; }
+  .mono{ font-family:'JetBrains Mono', monospace; letter-spacing:0.02em; }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 18px 64px;
+  }
+
+  /* ---------- Header / passport cover ---------- */
+  header.cover{
+    position:relative;
+    padding:40px 18px 28px;
+    text-align:center;
+    border-bottom:1px solid rgba(242,234,216,0.15);
+    margin-bottom:22px;
+  }
+  .seal{
+    width:56px; height:56px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    border:2px solid var(--shuiro);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--shuiro);
+    font-size:26px;
+    font-family:'Shippori Mincho', serif;
+    transform:rotate(-6deg);
+    box-shadow:0 0 0 3px rgba(191,58,42,0.15);
+  }
+  h1.title{
+    font-family:'Shippori Mincho', 'Noto Serif TC', serif;
+    font-weight:700;
+    font-size:clamp(26px, 5vw, 38px);
+    margin:0 0 6px;
+    letter-spacing:0.04em;
+  }
+  .subtitle{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--mist);
+    margin:0 0 22px;
+  }
+
+  .progress-row{
+    max-width:420px;
+    margin:0 auto;
+  }
+  .progress-label{
+    font-size:12.5px;
+    color:var(--mist);
+    margin-bottom:6px;
+    display:flex;
+    justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .progress-track{
+    height:8px;
+    border-radius:4px;
+    background:rgba(242,234,216,0.12);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--shuiro), var(--kin));
+    width:0%;
+    transition:width 0.5s ease;
+    border-radius:4px;
+  }
+
+  /* ---------- Draw-a-phrase (omikuji) ---------- */
+  .draw-box{
+    margin:26px 0 30px;
+    background:var(--indigo-800);
+    border:1px solid rgba(242,234,216,0.14);
+    border-radius:10px;
+    padding:18px 20px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .draw-box .draw-label{
+    font-size:12px;
+    color:var(--kin);
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    flex:0 0 100%;
+  }
+  .draw-content{ flex:1 1 240px; min-width:0; }
+  .draw-content .ja{ font-size:20px; font-weight:700; }
+  .draw-content .ro{ font-size:12.5px; color:var(--kin); margin-top:3px; }
+  .draw-content .zh{ font-size:13.5px; color:var(--mist); margin-top:3px; }
+  .draw-btn{
+    flex:0 0 auto;
+    background:var(--shuiro);
+    color:var(--washi);
+    border:none;
+    padding:10px 16px;
+    border-radius:20px;
+    font-family:'Noto Sans TC', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .draw-btn:hover{ background:var(--shuiro-dark); }
+  .draw-btn:active{ transform:scale(0.96); }
+
+  /* ---------- Search ---------- */
+  .search-row{
+    margin:0 0 18px;
+  }
+  .search-row input{
+    width:100%;
+    padding:12px 16px;
+    border-radius:8px;
+    border:1px solid rgba(242,234,216,0.2);
+    background:rgba(242,234,216,0.06);
+    color:var(--washi);
+    font-size:15px;
+    font-family:'Noto Sans TC', sans-serif;
+  }
+  .search-row input::placeholder{ color:var(--mist); }
+  .search-row input:focus-visible{
+    outline:2px solid var(--kin);
+    outline-offset:2px;
+  }
+
+  /* ---------- Category tabs ---------- */
+  .tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    margin-bottom:20px;
+    scrollbar-width:thin;
+  }
+  .tab{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 13px;
+    border-radius:20px;
+    border:1px solid rgba(242,234,216,0.18);
+    background:rgba(242,234,216,0.04);
+    color:var(--washi);
+    font-size:13px;
+    font-family:'Noto Sans TC', sans-serif;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background 0.15s ease, border-color 0.15s ease;
+  }
+  .tab .code{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:11px;
+    color:var(--indigo-900);
+    background:var(--tab-color, var(--kin));
+    padding:2px 6px;
+    border-radius:4px;
+  }
+  .tab.active{
+    background:rgba(201,162,39,0.16);
+    border-color:var(--kin);
+  }
+  .tab:focus-visible{ outline:2px solid var(--kin); outline-offset:2px; }
+
+  /* ---------- Cards grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:14px;
+  }
+
+  .card{
+    position:relative;
+    background:var(--washi);
+    color:var(--ink);
+    border-radius:3px;
+    padding:16px 16px 14px;
+    border-bottom:3px dashed var(--washi-dim);
+    box-shadow:0 6px 14px rgba(0,0,0,0.22);
+  }
+  .card .cat-chip{
+    position:absolute;
+    top:10px; right:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    font-weight:700;
+    color:var(--washi);
+    background:var(--chip-color, var(--kin));
+    padding:2px 6px;
+    border-radius:3px;
+    letter-spacing:0.04em;
+  }
+  .card .ja{
+    font-size:19px;
+    font-weight:700;
+    line-height:1.4;
+    padding-right:44px;
+    margin-bottom:6px;
+  }
+  .card .ro{
+    font-size:12.5px;
+    color:var(--shuiro-dark);
+    margin-bottom:5px;
+  }
+  .card .zh{
+    font-size:13.5px;
+    color:#4a4335;
+    line-height:1.5;
+    margin-bottom:14px;
+  }
+  .card .actions{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+
+  .speak-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:transparent;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    padding:6px 11px;
+    border-radius:16px;
+    font-size:12px;
+    font-family:'Noto Sans TC', sans-serif;
+    cursor:pointer;
+  }
+  .speak-btn:hover{ background:rgba(30,43,70,0.08); }
+  .speak-btn:disabled{ opacity:0.35; cursor:not-allowed; }
+  .speak-btn svg{ width:14px; height:14px; }
+
+  .stamp-btn{
+    position:relative;
+    width:46px; height:46px;
+    border-radius:50%;
+    border:2px solid var(--shuiro);
+    background:transparent;
+    color:var(--shuiro);
+    font-family:'Shippori Mincho', serif;
+    font-size:18px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform 0.15s ease;
+    flex:0 0 auto;
+  }
+  .stamp-btn.stamped{
+    background:var(--shuiro);
+    color:var(--washi);
+    transform:rotate(-8deg);
+  }
+  .stamp-btn:active{ transform:scale(0.9) rotate(-8deg); }
+  .stamp-btn:focus-visible{ outline:2px solid var(--indigo-700); outline-offset:2px; }
+
+  @keyframes stampPress{
+    0%{ transform:scale(1.7) rotate(-8deg); opacity:0; }
+    60%{ transform:scale(0.9) rotate(-8deg); opacity:1; }
+    100%{ transform:scale(1) rotate(-8deg); opacity:1; }
+  }
+  .stamp-btn.stamped.just-stamped{
+    animation:stampPress 0.35s ease-out;
+  }
+
+  .empty-note{
+    text-align:center;
+    color:var(--mist);
+    padding:40px 10px;
+    font-size:14px;
+  }
+
+  footer.note{
+    margin-top:36px;
+    padding-top:18px;
+    border-top:1px solid rgba(242,234,216,0.15);
+    font-size:12px;
+    color:var(--mist);
+    line-height:1.7;
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .stamp-btn.stamped.just-stamped{ animation:none; }
+    .progress-fill{ transition:none; }
+    .draw-btn{ transition:none; }
+  }
+
+  @media (max-width:480px){
+    header.cover{ padding:30px 12px 22px; }
+    .card .ja{ font-size:17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <div class="seal">旅</div>
+    <h1 class="title">旅日會話手帳</h1>
+    <p class="subtitle">Travel Japan · Phrase Notebook</p>
+    <div class="progress-row">
+      <div class="progress-label">
+        <span id="progress-text">已蓋 0 / 0 個印章</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </header>
+
+  <div class="draw-box">
+    <span class="draw-label">🎋 今日一句 · 抽一句練習</span>
+    <div class="draw-content" id="draw-content">
+      <div class="ja" lang="ja">…</div>
+      <div class="ro mono">…</div>
+      <div class="zh" lang="zh-Hant">點下方按鈕抽一句</div>
+    </div>
+    <button class="draw-btn" id="draw-btn" type="button">🎴 抽一句</button>
+  </div>
+
+  <div class="search-row">
+    <input type="text" id="search" placeholder="搜尋日文、羅馬拼音或中文意思…" aria-label="搜尋短句">
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="分類"></nav>
+
+  <main class="grid" id="grid"></main>
+  <p class="empty-note" id="empty-note" hidden>找不到符合的短句，換個關鍵字試試看。</p>
+
+  <footer class="note">
+    發音採用瀏覽器內建語音合成模擬，音色與真人發音略有差異，正式場合建議搭配真人發音再次確認。<br>
+    點右下角印章可標記「已練習」，進度會保存在此裝置上。
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const CATS = [
+    {code:'ALL', label:'全部', kanji:'全', color:'var(--line-all)'},
+    {code:'GR',  label:'寒暄招呼', kanji:'礼', color:'var(--line-gr)'},
+    {code:'TR',  label:'交通',     kanji:'交', color:'var(--line-tr)'},
+    {code:'DN',  label:'餐廳用餐', kanji:'食', color:'var(--line-dn)'},
+    {code:'ST',  label:'住宿',     kanji:'宿', color:'var(--line-st)'},
+    {code:'SH',  label:'購物',     kanji:'買', color:'var(--line-sh)'},
+    {code:'SG',  label:'觀光',     kanji:'観', color:'var(--line-sg)'},
+    {code:'EM',  label:'緊急狀況', kanji:'急', color:'var(--line-em)'},
+  ];
+
+  const PHRASES = [
+    {id:1, cat:'GR', ja:'おはようございます', ro:'Ohayou gozaimasu', zh:'早安（正式場合）'},
+    {id:2, cat:'GR', ja:'こんにちは', ro:'Konnichiwa', zh:'你好（日間問候）'},
+    {id:3, cat:'GR', ja:'こんばんは', ro:'Konbanwa', zh:'晚安（傍晚問候）'},
+    {id:4, cat:'GR', ja:'ありがとうございます', ro:'Arigatou gozaimasu', zh:'謝謝'},
+    {id:5, cat:'GR', ja:'すみません', ro:'Sumimasen', zh:'不好意思／對不起'},
+    {id:6, cat:'GR', ja:'お願いします', ro:'Onegaishimasu', zh:'麻煩你了、拜託'},
+    {id:7, cat:'GR', ja:'はい／いいえ', ro:'Hai / Iie', zh:'是／不是'},
+    {id:8, cat:'GR', ja:'わかりません', ro:'Wakarimasen', zh:'我不懂、不明白'},
+    {id:9, cat:'GR', ja:'日本語が話せません', ro:'Nihongo ga hanasemasen', zh:'我不會說日文'},
+    {id:10,cat:'GR', ja:'英語を話せますか？', ro:'Eigo wo hanasemasu ka?', zh:'你會說英文嗎？'},
+
+    {id:11,cat:'TR', ja:'すみません、駅はどこですか？', ro:'Sumimasen, eki wa doko desu ka?', zh:'請問車站在哪裡？'},
+    {id:12,cat:'TR', ja:'切符売り場はどこですか？', ro:'Kippu-uriba wa doko desu ka?', zh:'售票處在哪裡？'},
+    {id:13,cat:'TR', ja:'この電車は〇〇に行きますか？', ro:'Kono densha wa 〇〇 ni ikimasu ka?', zh:'這班電車有到〇〇嗎？'},
+    {id:14,cat:'TR', ja:'何番線ですか？', ro:'Nanbansen desu ka?', zh:'是第幾月台？'},
+    {id:15,cat:'TR', ja:'乗り換えはどこですか？', ro:'Norikae wa doko desu ka?', zh:'要在哪裡轉車？'},
+    {id:16,cat:'TR', ja:'タクシーを呼んでください', ro:'Takushii wo yonde kudasai', zh:'請幫我叫計程車'},
+    {id:17,cat:'TR', ja:'ここまでお願いします', ro:'Koko made onegaishimasu', zh:'麻煩到這裡（可指地圖）'},
+    {id:18,cat:'TR', ja:'一日乗車券はありますか？', ro:'Ichinichi jousha-ken wa arimasu ka?', zh:'有一日券嗎？'},
+    {id:19,cat:'TR', ja:'終電は何時ですか？', ro:'Shuuden wa nanji desu ka?', zh:'末班車幾點？'},
+
+    {id:20,cat:'DN', ja:'すみません、注文お願いします', ro:'Sumimasen, chuumon onegaishimasu', zh:'不好意思，我要點餐'},
+    {id:21,cat:'DN', ja:'おすすめは何ですか？', ro:'Osusume wa nan desu ka?', zh:'有什麼推薦的嗎？'},
+    {id:22,cat:'DN', ja:'これをください', ro:'Kore wo kudasai', zh:'我要這個'},
+    {id:23,cat:'DN', ja:'辛くないものはありますか？', ro:'Karakunai mono wa arimasu ka?', zh:'有不辣的嗎？'},
+    {id:24,cat:'DN', ja:'〇〇が食べられません', ro:'〇〇 ga taberaremasen', zh:'我不能吃〇〇（過敏／禁忌）'},
+    {id:25,cat:'DN', ja:'お会計お願いします', ro:'Okaikei onegaishimasu', zh:'麻煩結帳'},
+    {id:26,cat:'DN', ja:'美味しかったです', ro:'Oishikatta desu', zh:'很好吃（用餐後致謝）'},
+    {id:27,cat:'DN', ja:'カードは使えますか？', ro:'Kaado wa tsukaemasu ka?', zh:'可以刷卡嗎？'},
+    {id:28,cat:'DN', ja:'二人です', ro:'Futari desu', zh:'兩位（回答帶位人數）'},
+    {id:29,cat:'DN', ja:'お水をください', ro:'Omizu wo kudasai', zh:'請給我水'},
+
+    {id:30,cat:'ST', ja:'チェックインお願いします', ro:'Chekku-in onegaishimasu', zh:'麻煩辦理入住'},
+    {id:31,cat:'ST', ja:'予約をしています', ro:'Yoyaku wo shiteimasu', zh:'我有預約'},
+    {id:32,cat:'ST', ja:'チェックアウトは何時ですか？', ro:'Chekkuauto wa nanji desu ka?', zh:'幾點退房？'},
+    {id:33,cat:'ST', ja:'Wi-Fiのパスワードは何ですか？', ro:'Wi-Fi no pasuwaado wa nan desu ka?', zh:'Wi-Fi 密碼是什麼？'},
+    {id:34,cat:'ST', ja:'荷物を預かってもらえますか？', ro:'Nimotsu wo azukatte moraemasu ka?', zh:'可以寄放行李嗎？'},
+    {id:35,cat:'ST', ja:'タオルをもう一枚もらえますか？', ro:'Taoru wo mou ichimai moraemasu ka?', zh:'可以再給我一條毛巾嗎？'},
+    {id:36,cat:'ST', ja:'部屋を変えてもらえますか？', ro:'Heya wo kaete moraemasu ka?', zh:'可以幫我換房間嗎？'},
+    {id:37,cat:'ST', ja:'朝食は何時からですか？', ro:'Choushoku wa nanji kara desu ka?', zh:'早餐幾點開始？'},
+
+    {id:38,cat:'SH', ja:'これはいくらですか？', ro:'Kore wa ikura desu ka?', zh:'這個多少錢？'},
+    {id:39,cat:'SH', ja:'試着してもいいですか？', ro:'Shichaku shite mo ii desu ka?', zh:'可以試穿嗎？'},
+    {id:40,cat:'SH', ja:'もう少し安くなりますか？', ro:'Mou sukoshi yasuku narimasu ka?', zh:'可以再便宜一點嗎？'},
+    {id:41,cat:'SH', ja:'免税できますか？', ro:'Menzei dekimasu ka?', zh:'可以免稅嗎？'},
+    {id:42,cat:'SH', ja:'サイズはありますか？', ro:'Saizu wa arimasu ka?', zh:'有這個尺寸嗎？'},
+    {id:43,cat:'SH', ja:'別の色はありますか？', ro:'Betsu no iro wa arimasu ka?', zh:'有其他顏色嗎？'},
+    {id:44,cat:'SH', ja:'袋をください', ro:'Fukuro wo kudasai', zh:'請給我袋子'},
+    {id:45,cat:'SH', ja:'これを見せてください', ro:'Kore wo misete kudasai', zh:'請給我看這個'},
+
+    {id:46,cat:'SG', ja:'ここで写真を撮ってもいいですか？', ro:'Koko de shashin wo totte mo ii desu ka?', zh:'這裡可以拍照嗎？'},
+    {id:47,cat:'SG', ja:'写真を撮っていただけますか？', ro:'Shashin wo totte itadakemasu ka?', zh:'可以幫我拍張照嗎？'},
+    {id:48,cat:'SG', ja:'入場料はいくらですか？', ro:'Nyuujouryou wa ikura desu ka?', zh:'入場費多少？'},
+    {id:49,cat:'SG', ja:'何時に閉まりますか？', ro:'Nanji ni shimarimasu ka?', zh:'幾點關門？'},
+    {id:50,cat:'SG', ja:'トイレはどこですか？', ro:'Toire wa doko desu ka?', zh:'廁所在哪裡？'},
+    {id:51,cat:'SG', ja:'おすすめの観光地はどこですか？', ro:'Osusume no kankouchi wa doko desu ka?', zh:'有推薦的景點嗎？'},
+    {id:52,cat:'SG', ja:'ここから近いですか？', ro:'Koko kara chikai desu ka?', zh:'離這裡近嗎？'},
+
+    {id:53,cat:'EM', ja:'助けてください！', ro:'Tasukete kudasai!', zh:'請幫幫我！'},
+    {id:54,cat:'EM', ja:'救急車を呼んでください', ro:'Kyuukyuusha wo yonde kudasai', zh:'請叫救護車'},
+    {id:55,cat:'EM', ja:'警察を呼んでください', ro:'Keisatsu wo yonde kudasai', zh:'請叫警察'},
+    {id:56,cat:'EM', ja:'財布をなくしました', ro:'Saifu wo nakushimashita', zh:'我的錢包不見了'},
+    {id:57,cat:'EM', ja:'パスポートをなくしました', ro:'Pasupooto wo nakushimashita', zh:'我的護照不見了'},
+    {id:58,cat:'EM', ja:'具合が悪いです', ro:'Guai ga warui desu', zh:'我身體不舒服'},
+    {id:59,cat:'EM', ja:'病院はどこですか？', ro:'Byouin wa doko desu ka?', zh:'醫院在哪裡？'},
+  ];
+
+  const catByCode = Object.fromEntries(CATS.map(c => [c.code, c]));
+  let currentCat = 'ALL';
+  let query = '';
+  let stamped = new Set();
+  const canSpeak = 'speechSynthesis' in window;
+
+  const tabsEl = document.getElementById('tabs');
+  const gridEl = document.getElementById('grid');
+  const emptyEl = document.getElementById('empty-note');
+  const searchEl = document.getElementById('search');
+  const progressText = document.getElementById('progress-text');
+  const progressPct = document.getElementById('progress-pct');
+  const progressFill = document.getElementById('progress-fill');
+  const drawBtn = document.getElementById('draw-btn');
+  const drawContent = document.getElementById('draw-content');
+
+  const speakerSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>';
+
+  function speak(text){
+    if(!canSpeak) return;
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    }catch(e){ /* speech synthesis unavailable */ }
+  }
+
+  async function loadProgress(){
+    try{
+      if(!window.storage) return;
+      const res = await window.storage.get('stamped-phrases', false);
+      if(res && res.value){
+        JSON.parse(res.value).forEach(id => stamped.add(id));
+      }
+    }catch(e){ /* nothing saved yet */ }
+  }
+
+  async function saveProgress(){
+    try{
+      if(!window.storage) return;
+      await window.storage.set('stamped-phrases', JSON.stringify(Array.from(stamped)), false);
+    }catch(e){ /* best effort */ }
+  }
+
+  function renderTabs(){
+    tabsEl.innerHTML = CATS.map(c => `
+      <button class="tab ${c.code===currentCat?'active':''}" data-code="${c.code}" style="--tab-color:${c.color}">
+        <span class="code">${c.code}</span>${c.label}
+      </button>
+    `).join('');
+    tabsEl.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCat = btn.dataset.code;
+        renderTabs();
+        renderGrid();
+      });
+    });
+  }
+
+  function matchesQuery(p){
+    if(!query) return true;
+    const q = query.toLowerCase();
+    return p.ja.toLowerCase().includes(q) || p.ro.toLowerCase().includes(q) || p.zh.toLowerCase().includes(q);
+  }
+
+  function cardHtml(p){
+    const cat = catByCode[p.cat];
+    const isStamped = stamped.has(p.id);
+    return `
+      <article class="card">
+        <span class="cat-chip" style="--chip-color:${cat.color}">${cat.code}</span>
+        <div class="ja" lang="ja">${p.ja}</div>
+        <div class="ro mono">${p.ro}</div>
+        <div class="zh" lang="zh-Hant">${p.zh}</div>
+        <div class="actions">
+          <button class="speak-btn" data-speak="${encodeURIComponent(p.ja)}" ${canSpeak?'':'disabled title="此裝置沒有可用的日文語音"'}>
+            ${speakerSvg}<span>發音</span>
+          </button>
+          <button class="stamp-btn ${isStamped?'stamped':''}" data-id="${p.id}" aria-pressed="${isStamped}" aria-label="標記已練習：${p.ja}">
+            ${cat.kanji}
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGrid(){
+    const list = PHRASES.filter(p => (currentCat==='ALL' || p.cat===currentCat) && matchesQuery(p));
+    gridEl.innerHTML = list.map(cardHtml).join('');
+    emptyEl.hidden = list.length > 0;
+
+    gridEl.querySelectorAll('.speak-btn').forEach(btn => {
+      btn.addEventListener('click', () => speak(decodeURIComponent(btn.dataset.speak)));
+    });
+    gridEl.querySelectorAll('.stamp-btn').forEach(btn => {
+      btn.addEventListener('click', () => toggleStamp(btn));
+    });
+  }
+
+  function toggleStamp(btn){
+    const id = Number(btn.dataset.id);
+    if(stamped.has(id)){
+      stamped.delete(id);
+      btn.classList.remove('stamped', 'just-stamped');
+      btn.setAttribute('aria-pressed', 'false');
+    }else{
+      stamped.add(id);
+      btn.classList.add('stamped', 'just-stamped');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.addEventListener('animationend', () => btn.classList.remove('just-stamped'), {once:true});
+    }
+    renderProgress();
+    saveProgress();
+  }
+
+  function renderProgress(){
+    const total = PHRASES.length;
+    const done = stamped.size;
+    const pct = total ? Math.round((done/total)*100) : 0;
+    progressText.textContent = `已蓋 ${done} / ${total} 個印章`;
+    progressPct.textContent = `${pct}%`;
+    progressFill.style.width = `${pct}%`;
+  }
+
+  function drawPhrase(){
+    const p = PHRASES[Math.floor(Math.random()*PHRASES.length)];
+    drawContent.querySelector('.ja').textContent = p.ja;
+    drawContent.querySelector('.ro').textContent = p.ro;
+    drawContent.querySelector('.zh').textContent = p.zh;
+    if(canSpeak) speak(p.ja);
+  }
+
+  searchEl.addEventListener('input', (e) => {
+    query = e.target.value.trim();
+    renderGrid();
+  });
+  drawBtn.addEventListener('click', drawPhrase);
+
+  (async function init(){
+    await loadProgress();
+    renderTabs();
+    renderGrid();
+    renderProgress();
+  })();
+})();
+</script>
+</body>
+</html>
