@@ -19,6 +19,7 @@
     --ink:#1e2b46;
     --mist:#9fb3c8;
     --line-gr:#5b7c99;
+    --line-nm:#6b4f9e;
     --line-tr:#4c7a5e;
     --line-dn:#c1712f;
     --line-st:#3b5fa0;
@@ -409,6 +410,7 @@
   const CATS = [
     {code:'ALL', label:'全部', kanji:'全', color:'var(--line-all)'},
     {code:'GR',  label:'寒暄招呼', kanji:'礼', color:'var(--line-gr)'},
+    {code:'NM',  label:'數字',     kanji:'数', color:'var(--line-nm)'},
     {code:'TR',  label:'交通',     kanji:'交', color:'var(--line-tr)'},
     {code:'DN',  label:'餐廳用餐', kanji:'食', color:'var(--line-dn)'},
     {code:'ST',  label:'住宿',     kanji:'宿', color:'var(--line-st)'},
@@ -428,6 +430,29 @@
     {id:8, cat:'GR', ja:'わかりません', ro:'Wakarimasen', zh:'我不懂、不明白'},
     {id:9, cat:'GR', ja:'日本語が話せません', ro:'Nihongo ga hanasemasen', zh:'我不會說日文'},
     {id:10,cat:'GR', ja:'英語を話せますか？', ro:'Eigo wo hanasemasu ka?', zh:'你會說英文嗎？'},
+
+    {id:60,cat:'NM', ja:'ゼロ / れい', ro:'Zero / Rei', zh:'零（0）'},
+    {id:61,cat:'NM', ja:'いち', ro:'Ichi', zh:'一（1）'},
+    {id:62,cat:'NM', ja:'に', ro:'Ni', zh:'二（2）'},
+    {id:63,cat:'NM', ja:'さん', ro:'San', zh:'三（3）'},
+    {id:64,cat:'NM', ja:'よん', ro:'Yon', zh:'四（4）'},
+    {id:65,cat:'NM', ja:'ご', ro:'Go', zh:'五（5）'},
+    {id:66,cat:'NM', ja:'ろく', ro:'Roku', zh:'六（6）'},
+    {id:67,cat:'NM', ja:'なな', ro:'Nana', zh:'七（7）'},
+    {id:68,cat:'NM', ja:'はち', ro:'Hachi', zh:'八（8）'},
+    {id:69,cat:'NM', ja:'きゅう', ro:'Kyuu', zh:'九（9）'},
+    {id:70,cat:'NM', ja:'じゅう', ro:'Juu', zh:'十（10）'},
+    {id:71,cat:'NM', ja:'にじゅう', ro:'Nijuu', zh:'二十（20）'},
+    {id:72,cat:'NM', ja:'さんじゅう', ro:'Sanjuu', zh:'三十（30）'},
+    {id:73,cat:'NM', ja:'よんじゅう', ro:'Yonjuu', zh:'四十（40）'},
+    {id:74,cat:'NM', ja:'ごじゅう', ro:'Gojuu', zh:'五十（50）'},
+    {id:75,cat:'NM', ja:'ろくじゅう', ro:'Rokujuu', zh:'六十（60）'},
+    {id:76,cat:'NM', ja:'ななじゅう', ro:'Nanajuu', zh:'七十（70）'},
+    {id:77,cat:'NM', ja:'はちじゅう', ro:'Hachijuu', zh:'八十（80）'},
+    {id:78,cat:'NM', ja:'きゅうじゅう', ro:'Kyuujuu', zh:'九十（90）'},
+    {id:79,cat:'NM', ja:'ひゃく', ro:'Hyaku', zh:'一百（100）'},
+    {id:80,cat:'NM', ja:'せん', ro:'Sen', zh:'一千（1000）'},
+    {id:81,cat:'NM', ja:'いちまん', ro:'Ichiman', zh:'一萬（10000）'},
 
     {id:11,cat:'TR', ja:'すみません、駅はどこですか？', ro:'Sumimasen, eki wa doko desu ka?', zh:'請問車站在哪裡？'},
     {id:12,cat:'TR', ja:'切符売り場はどこですか？', ro:'Kippu-uriba wa doko desu ka?', zh:'售票處在哪裡？'},
