@@ -1,7 +1,7 @@
 // 離線支援。頁面優先用網路版本，斷線或連線太慢時改用快取，所以更新內容不必改版號。
 // 只有調整 ASSETS 清單或快取方式時，才需要更改 CACHE 的版號。
 const PREFIX = 'japan-travel-phrases:';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const ASSETS = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const NETWORK_TIMEOUT_MS = 3000;

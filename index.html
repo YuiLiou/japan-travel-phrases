@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>旅日會話手帳｜Japan Travel Phrasebook</title>
 <meta name="description" content="上百句日本旅遊短句，分交通、餐廳、住宿、購物等 8 類，可聽發音、抽句練習、蓋章記錄進度，離線也能用。">
-<meta name="theme-color" content="#141f36">
+<meta name="theme-color" content="#ffd200">
 <link rel="canonical" href="https://yuiliou.github.io/japan-travel-phrases/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="旅日會話手帳｜Japan Travel Phrasebook">
 <meta property="og:description" content="上百句日本旅遊短句，分交通、餐廳、住宿、購物等 8 類，可聽發音、抽句練習、蓋章記錄進度，離線也能用。">
 <meta property="og:url" content="https://yuiliou.github.io/japan-travel-phrases/">
-<meta property="og:image" content="https://yuiliou.github.io/japan-travel-phrases/og-cover.png">
+<meta property="og:image" content="https://yuiliou.github.io/japan-travel-phrases/og-cover.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -21,419 +21,425 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
 <style>
+  /* 設計概念：日本車站。分類是路線，短句是車站，印章是車站紀念章。 */
   :root{
-    --indigo-900:#141f36;
-    --indigo-800:#1c2c4c;
-    --indigo-700:#28406b;
-    --washi:#f2ead8;
-    --washi-dim:#e2d5b8;
-    --shuiro:#bf3a2a;
-    --shuiro-dark:#963022;
-    --kin:#c9a227;
-    --ink:#1e2b46;
-    --mist:#9fb3c8;
-    --line-gr:#5b7c99;
-    --line-nm:#6b4f9e;
-    --line-tr:#4c7a5e;
-    --line-dn:#c1712f;
-    --line-st:#3b5fa0;
-    --line-sh:#bf3a2a;
-    --line-sg:#b8952e;
-    --line-em:#a32b2b;
-    --line-all:#8a8578;
+    --sign:#ffd200;      /* 出口標示黃 */
+    --sign-deep:#e3b100;
+    --ink:#17191e;
+    --ink-soft:#555b66;
+    --plate:#ffffff;
+    --platform:#e3e7ea;  /* 月台水泥灰 */
+    --rule:#c3cad0;
+
+    --line-gr:#00759b;
+    --line-nm:#7b3fa8;
+    --line-tr:#1f7a2e;
+    --line-dn:#bf420a;
+    --line-st:#2b3fa8;
+    --line-sh:#c2185b;
+    --line-sg:#7d5a00;
+    --line-em:#cc0a1e;
+
+    --font-zh:'Noto Sans TC', 'PingFang TC', sans-serif;
+    --font-ja:'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans TC', sans-serif;
+    --gutter:20px;
   }
 
-  *{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; }
-
+  *, *::before, *::after{ box-sizing:border-box; }
+  html{ color-scheme:light; -webkit-text-size-adjust:100%; }
   body{
-    background:
-      radial-gradient(1200px 600px at 10% -10%, rgba(255,255,255,0.05), transparent 60%),
-      var(--indigo-900);
-    color:var(--washi);
-    font-family:'Noto Sans TC', sans-serif;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
+    margin:0;
+    background:var(--platform);
+    color:var(--ink);
+    font-family:var(--font-zh);
+    line-height:1.6;
   }
+  button, input{ font:inherit; color:inherit; }
+  button{ cursor:pointer; touch-action:manipulation; }
+  h1, h2, p, ol{ margin:0; padding:0; }
+  ol{ list-style:none; }
+  [hidden]{ display:none !important; }
+  [lang="ja"], [lang="ja-Latn"]{ font-family:var(--font-ja); }
+  [lang="ja"]{ word-break:auto-phrase; }
+  :focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
 
-  [lang="ja"]{ font-family:'Shippori Mincho', 'Noto Serif TC', serif; }
-  .mono{ font-family:'JetBrains Mono', monospace; letter-spacing:0.02em; }
-
-  a{ color:inherit; }
-
-  .wrap{
-    max-width:920px;
-    margin:0 auto;
-    padding:0 18px 64px;
+  /* ---------- 站號：所有分類代號共用的標誌 ---------- */
+  .no{
+    flex:none;
+    display:inline-grid;
+    place-content:center;
+    justify-items:center;
+    width:42px; height:42px;
+    border:4px solid var(--line, var(--ink));
+    border-radius:9px;
+    background:var(--plate);
+    color:var(--ink);
+    font-family:var(--font-ja);
+    font-weight:900;
+    line-height:1;
   }
+  .no b{ font-size:10px; font-weight:900; }
+  .no i{ font-size:16px; font-style:normal; font-variant-numeric:tabular-nums; }
 
-  /* ---------- Header / passport cover ---------- */
-  header.cover{
+  /* ---------- 黃色標示牆 ---------- */
+  .wall{
     position:relative;
-    padding:40px 18px 28px;
-    text-align:center;
-    border-bottom:1px solid rgba(242,234,216,0.15);
-    margin-bottom:22px;
+    background:var(--sign);
+    padding:26px var(--gutter) 48px;
   }
-  .seal{
-    width:56px; height:56px;
-    margin:0 auto 14px;
-    border-radius:50%;
-    border:2px solid var(--shuiro);
-    display:flex; align-items:center; justify-content:center;
-    color:var(--shuiro);
-    font-size:26px;
-    font-family:'Shippori Mincho', serif;
-    transform:rotate(-6deg);
-    box-shadow:0 0 0 3px rgba(191,58,42,0.15);
+  /* 月台邊緣的導盲磚，分隔標示牆與路線 */
+  .wall::after{
+    content:'';
+    position:absolute;
+    inset:auto 0 0 0;
+    height:24px;
+    background:
+      radial-gradient(circle at 50% 42%, #ffe98a 0 2.6px, #c99700 3.2px 4px, transparent 4.6px) 0 0 / 12px 12px,
+      var(--sign-deep);
   }
-  h1.title{
-    font-family:'Shippori Mincho', 'Noto Serif TC', serif;
-    font-weight:700;
-    font-size:clamp(26px, 5vw, 38px);
-    margin:0 0 6px;
-    letter-spacing:0.04em;
+  h1{
+    font-size:clamp(32px, 9.4vw, 42px);
+    font-weight:900;
+    line-height:1.15;
+    letter-spacing:.02em;
   }
-  .subtitle{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.32em;
-    text-transform:uppercase;
-    color:var(--mist);
-    margin:0 0 22px;
-  }
+  .lead{ margin-top:6px; font-size:15px; font-weight:500; }
 
-  .progress-row{
-    max-width:420px;
-    margin:0 auto;
-  }
-  .progress-label{
-    font-size:12.5px;
-    color:var(--mist);
-    margin-bottom:6px;
-    display:flex;
-    justify-content:space-between;
-    font-family:'JetBrains Mono', monospace;
-  }
-  .progress-track{
-    height:8px;
+  /* ---------- 站名標 ---------- */
+  .sign{
+    margin-top:18px;
+    background:var(--plate);
     border-radius:4px;
-    background:rgba(242,234,216,0.12);
+    box-shadow:0 0 0 3px var(--ink), 0 10px 0 -2px rgba(23,25,30,.22);
     overflow:hidden;
+    text-align:center;
   }
-  .progress-fill{
-    height:100%;
-    background:linear-gradient(90deg, var(--shuiro), var(--kin));
-    width:0%;
-    transition:width 0.5s ease;
-    border-radius:4px;
+  .sign-face{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:222px;
+    padding:16px 14px 14px;
+    transform-origin:50% 0;
   }
-
-  /* ---------- Draw-a-phrase (omikuji) ---------- */
-  .draw-box{
-    margin:26px 0 30px;
-    background:var(--indigo-800);
-    border:1px solid rgba(242,234,216,0.14);
-    border-radius:10px;
-    padding:18px 20px;
+  .sign-ja{
+    margin-top:10px;
+    font-size:31px;
+    font-weight:900;
+    line-height:1.25;
+    text-wrap:balance;
+    overflow-wrap:anywhere;
+  }
+  .sign-ja.is-long{ font-size:24px; }
+  .sign-ro{ overflow-wrap:anywhere; margin-top:4px; font-size:15px; font-weight:500; line-height:1.4; text-wrap:balance; }
+  .sign-zh{ margin-top:6px; font-size:16px; font-weight:700; line-height:1.4; }
+  .sign-band{
+    position:relative;
+    height:18px;
+    background:var(--line);
+    transform-origin:0 50%;
+  }
+  .sign-band::after{
+    content:'';
+    position:absolute;
+    left:50%; top:0;
+    width:18px; height:18px;
+    margin-left:-9px;
+    background:var(--plate);
+    border:4px solid var(--ink);
+  }
+  .sign-ways{ display:grid; grid-template-columns:1fr 1fr; }
+  .way{
+    min-width:0;
+    min-height:48px;
+    padding:6px 12px;
+    border:0;
+    background:none;
     display:flex;
     align-items:center;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .draw-box .draw-label{
-    font-size:12px;
-    color:var(--kin);
-    font-family:'JetBrains Mono', monospace;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    flex:0 0 100%;
-  }
-  .draw-content{ flex:1 1 240px; min-width:0; }
-  .draw-content .ja{ font-size:20px; font-weight:700; }
-  .draw-content .ro{ font-size:12.5px; color:var(--kin); margin-top:3px; }
-  .draw-content .zh{ font-size:13.5px; color:var(--mist); margin-top:3px; }
-  .draw-btn{
-    flex:0 0 auto;
-    background:var(--shuiro);
-    color:var(--washi);
-    border:none;
-    padding:10px 16px;
-    border-radius:20px;
-    font-family:'Noto Sans TC', sans-serif;
+    gap:8px;
+    font-size:14px;
     font-weight:700;
-    font-size:13.5px;
-    cursor:pointer;
-    transition:transform 0.15s ease, background 0.15s ease;
   }
-  .draw-btn:hover{ background:var(--shuiro-dark); }
-  .draw-btn:active{ transform:scale(0.96); }
+  .way:last-child{ justify-content:flex-end; }
+  .way span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .way svg{ flex:none; width:12px; height:12px; fill:var(--line); }
+  .way:disabled{ visibility:hidden; }
+  .way:focus-visible{ outline-offset:-4px; }
 
-  .replay-btn{
-    flex:0 0 auto;
+  .wall-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
+  .btn{
+    min-height:48px;
+    padding:8px 16px;
+    border:3px solid var(--ink);
+    border-radius:4px;
     background:transparent;
-    color:var(--kin);
-    border:1px solid var(--kin);
-    padding:10px 16px;
-    border-radius:20px;
-    font-family:'Noto Sans TC', sans-serif;
+    font-size:16px;
     font-weight:700;
-    font-size:13.5px;
-    cursor:pointer;
-    transition:transform 0.15s ease, background 0.15s ease;
   }
-  .replay-btn:hover{ background:rgba(201,162,39,0.14); }
-  .replay-btn:active{ transform:scale(0.96); }
-  .replay-btn:disabled{ opacity:0.35; cursor:not-allowed; }
+  .btn-main{ background:var(--ink); color:var(--sign); }
+  .btn:active{ transform:translateY(2px); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
 
-  /* ---------- Search ---------- */
-  .search-row{
-    margin:0 0 18px;
+  .progress{ margin-top:18px; font-size:15px; font-weight:700; }
+  .strip{ display:flex; gap:3px; margin-top:6px; }
+  .strip span{
+    flex:var(--n) 1 0;
+    height:12px;
+    background:linear-gradient(var(--line), var(--line)) 0 0 / var(--done, 0%) 100% no-repeat, var(--plate);
+    transition:background-size .4s ease;
   }
-  .search-row input{
+
+  /* ---------- 搜尋與選線 ---------- */
+  .finder{
+    position:sticky;
+    top:0;
+    z-index:2;
+    padding:12px 0 10px;
+    background:var(--platform);
+    border-bottom:1px solid var(--rule);
+  }
+  .search{ padding:0 var(--gutter); }
+  .search input{
     width:100%;
-    padding:12px 16px;
-    border-radius:8px;
-    border:1px solid rgba(242,234,216,0.2);
-    background:rgba(242,234,216,0.06);
-    color:var(--washi);
-    font-size:15px;
-    font-family:'Noto Sans TC', sans-serif;
+    height:46px;
+    padding:0 14px;
+    border:2px solid var(--ink);
+    border-radius:4px;
+    background:var(--plate);
+    font-size:16px;
   }
-  .search-row input::placeholder{ color:var(--mist); }
-  .search-row input:focus-visible{
-    outline:2px solid var(--kin);
-    outline-offset:2px;
-  }
-
-  /* ---------- Category tabs ---------- */
+  .search input::placeholder{ color:var(--ink-soft); opacity:1; }
   .tabs{
     display:flex;
-    gap:8px;
+    gap:6px;
+    margin-top:10px;
+    padding:4px var(--gutter);
     overflow-x:auto;
-    padding-bottom:10px;
-    margin-bottom:20px;
-    scrollbar-width:thin;
+    scrollbar-width:none;
   }
+  .tabs::-webkit-scrollbar{ display:none; }
   .tab{
-    flex:0 0 auto;
+    flex:none;
     display:flex;
     align-items:center;
     gap:7px;
-    padding:8px 13px;
-    border-radius:20px;
-    border:1px solid rgba(242,234,216,0.18);
-    background:rgba(242,234,216,0.04);
-    color:var(--washi);
-    font-size:13px;
-    font-family:'Noto Sans TC', sans-serif;
-    cursor:pointer;
-    white-space:nowrap;
-    transition:background 0.15s ease, border-color 0.15s ease;
-  }
-  .tab .code{
-    font-family:'JetBrains Mono', monospace;
-    font-weight:700;
-    font-size:11px;
-    color:var(--indigo-900);
-    background:var(--tab-color, var(--kin));
-    padding:2px 6px;
+    min-height:44px;
+    padding:4px 12px 4px 6px;
+    border:0;
     border-radius:4px;
+    background:transparent;
+    font-size:15px;
+    font-weight:700;
+    white-space:nowrap;
   }
-  .tab.active{
-    background:rgba(201,162,39,0.16);
-    border-color:var(--kin);
-  }
-  .tab:focus-visible{ outline:2px solid var(--kin); outline-offset:2px; }
+  .tab .no{ width:32px; height:32px; border-width:3px; border-radius:7px; }
+  .tab .no b{ font-size:12px; }
+  .tab[aria-pressed="true"]{ background:var(--ink); color:var(--plate); }
+  .tab:focus-visible{ outline-offset:-3px; }
 
-  /* ---------- Cards grid ---------- */
-  .grid{
+  /* ---------- 路線 ---------- */
+  .routes{ padding:0 var(--gutter); }
+  .route{ padding-top:28px; }
+  .route-head{ display:flex; align-items:baseline; gap:12px; padding-bottom:10px; }
+  .route-head h2{ font-size:26px; font-weight:900; line-height:1.2; }
+  .route-head p{ font-size:14px; font-weight:500; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+
+  .stop{
+    position:relative;
     display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
-    gap:14px;
+    grid-template-columns:54px minmax(0, 1fr) 66px;
+    align-items:center;
   }
-
-  .card{
-    position:relative;
-    background:var(--washi);
-    color:var(--ink);
-    border-radius:3px;
-    padding:16px 16px 14px;
-    border-bottom:3px dashed var(--washi-dim);
-    box-shadow:0 6px 14px rgba(0,0,0,0.22);
-  }
-  .card .cat-chip{
+  /* 貫穿各站的路線，頭尾兩站只畫一半 */
+  .stop::before{
+    content:'';
     position:absolute;
-    top:10px; right:10px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:10px;
-    font-weight:700;
-    color:var(--washi);
-    background:var(--chip-color, var(--kin));
-    padding:2px 6px;
-    border-radius:3px;
-    letter-spacing:0.04em;
+    left:16px; top:0; bottom:0;
+    width:10px;
+    background:var(--line);
   }
-  .card .ja{
-    font-size:19px;
-    font-weight:700;
-    line-height:1.4;
-    padding-right:44px;
-    margin-bottom:6px;
-  }
-  .card .ro{
-    font-size:12.5px;
-    color:var(--shuiro-dark);
-    margin-bottom:5px;
-  }
-  .card .zh{
-    font-size:13.5px;
-    color:#4a4335;
-    line-height:1.5;
-    margin-bottom:14px;
-  }
-  .card .actions{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-  }
+  .stop:first-child::before{ top:50%; }
+  .stop:last-child::before{ bottom:50%; }
+  .stop:only-child::before{ display:none; }
+  .stop > .no{ position:relative; transition:background .2s, color .2s; }
+  .stop.is-stamped > .no{ background:var(--line); color:var(--plate); }
+  .stop + .stop .say, .stop + .stop .stamp-btn-wrap{ border-top:1px solid var(--rule); }
 
-  .speak-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:transparent;
-    border:1px solid var(--ink);
-    color:var(--ink);
-    padding:6px 11px;
-    border-radius:16px;
-    font-size:12px;
-    font-family:'Noto Sans TC', sans-serif;
-    cursor:pointer;
+  .say{
+    display:block;
+    width:100%;
+    height:100%;
+    padding:14px 0;
+    border:0;
+    background:none;
+    text-align:left;
   }
-  .speak-btn:hover{ background:rgba(30,43,70,0.08); }
-  .speak-btn:disabled{ opacity:0.35; cursor:not-allowed; }
-  .speak-btn svg{ width:14px; height:14px; }
+  .say:disabled{ cursor:default; color:inherit; }
+  .say span{ display:block; }
+  .say .ja{ font-size:20px; font-weight:700; line-height:1.35; }
+  .say .ro{ font-size:14px; font-weight:500; color:var(--ink-soft); line-height:1.45; }
+  .say .zh{ margin-top:2px; font-size:15px; line-height:1.5; }
+  .say svg{
+    display:inline-block;
+    width:18px; height:18px;
+    margin-left:6px;
+    vertical-align:-2px;
+    fill:none; stroke:var(--line); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .say.is-speaking .ja{ color:var(--line); }
+  .say.is-speaking .wave{ animation:wave .7s ease-in-out infinite alternate; }
 
+  .stamp-btn-wrap{ height:100%; display:grid; align-items:center; justify-items:end; }
   .stamp-btn{
-    position:relative;
-    width:46px; height:46px;
+    width:54px; height:54px;
+    padding:0;
+    border:2px dashed #8b949d;
     border-radius:50%;
-    border:2px solid var(--shuiro);
-    background:transparent;
-    color:var(--shuiro);
-    font-family:'Shippori Mincho', serif;
-    font-size:18px;
-    cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    transition:transform 0.15s ease;
-    flex:0 0 auto;
+    background:none;
+    color:var(--ink-soft);
+    font-size:13px;
+    font-weight:500;
+    line-height:1;
   }
+  .stamp-btn .done{ display:none; }
   .stamp-btn.stamped{
-    background:var(--shuiro);
-    color:var(--washi);
-    transform:rotate(-8deg);
+    border:3px solid var(--line);
+    box-shadow:inset 0 0 0 3px var(--platform), inset 0 0 0 4.5px var(--line);
+    color:var(--line);
+    transform:rotate(var(--tilt));
   }
-  .stamp-btn:active{ transform:scale(0.9) rotate(-8deg); }
-  .stamp-btn:focus-visible{ outline:2px solid var(--indigo-700); outline-offset:2px; }
+  .stamp-btn.stamped .todo{ display:none; }
+  .stamp-btn.stamped .done{ display:block; font-family:var(--font-ja); font-size:25px; font-weight:900; }
 
-  @keyframes stampPress{
-    0%{ transform:scale(1.7) rotate(-8deg); opacity:0; }
-    60%{ transform:scale(0.9) rotate(-8deg); opacity:1; }
-    100%{ transform:scale(1) rotate(-8deg); opacity:1; }
-  }
-  .stamp-btn.stamped.just-stamped{
-    animation:stampPress 0.35s ease-out;
-  }
+  .empty{ padding:48px var(--gutter); max-width:32em; }
+  .empty p{ margin-bottom:16px; font-size:17px; font-weight:500; }
 
-  .empty-note{
-    text-align:center;
-    color:var(--mist);
-    padding:40px 10px;
+  .note{
+    margin:44px var(--gutter) 0;
+    padding:16px 0 40px;
+    border-top:1px solid var(--rule);
     font-size:14px;
+    line-height:1.75;
+    color:var(--ink-soft);
   }
 
-  footer.note{
-    margin-top:36px;
-    padding-top:18px;
-    border-top:1px solid rgba(242,234,216,0.15);
-    font-size:12px;
-    color:var(--mist);
-    line-height:1.7;
-    text-align:center;
+  /* ---------- 動態：進站時色帶拉開，換句時翻牌，蓋章時落印 ---------- */
+  @keyframes band{ from{ transform:scaleX(0); } }
+  @keyframes flap{ from{ transform:perspective(700px) rotateX(-88deg); } }
+  @keyframes stamp{
+    0%{ transform:scale(1.7) rotate(var(--tilt)); opacity:0; }
+    60%{ transform:scale(.92) rotate(var(--tilt)); opacity:1; }
+  }
+  @keyframes wave{ from{ opacity:.25; } }
+  .sign-band{ animation:band .7s cubic-bezier(.2,.8,.2,1) both; }
+  .sign-face.is-flipping{ animation:flap .28s ease-out; }
+  .stamp-btn.just-stamped{ animation:stamp .32s ease-out; }
+
+  @media (hover:hover){
+    .tab:not([aria-pressed="true"]):hover{ background:rgba(23,25,30,.09); }
+    .way:hover span, .say:not(:disabled):hover .ja{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
+    .stamp-btn:not(.stamped):hover{ border-color:var(--line); color:var(--line); }
+  }
+  @media (max-height:520px){ .finder{ position:static; } }
+
+  /* ---------- 寬螢幕：標示牆固定在左，路線在右 ---------- */
+  @media (min-width:900px){
+    :root{ --gutter:36px; }
+    .layout{ display:grid; grid-template-columns:minmax(380px, 38%) minmax(0, 1fr); }
+    .wall{
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow-y:auto;
+      padding:40px 64px 32px 36px;
+      display:flex;
+      flex-direction:column;
+      justify-content:safe center;
+    }
+    .wall::after{ inset:0 0 0 auto; width:24px; height:auto; }
+    h1{ font-size:clamp(36px, 3.9vw, 58px); }
+    .sign{ flex:none; }
+    .sign-face{ min-height:240px; }
+    .sign-ja{ font-size:clamp(30px, 2.9vw, 42px); }
+    .sign-ja.is-long{ font-size:clamp(24px, 2.2vw, 32px); }
+    main{ max-width:860px; }
+    .tabs{ flex-wrap:wrap; }
+    .say .ja{ font-size:22px; }
   }
 
-  @media (prefers-reduced-motion: reduce){
-    .stamp-btn.stamped.just-stamped{ animation:none; }
-    .progress-fill{ transition:none; }
-    .draw-btn{ transition:none; }
-  }
-
-  @media (max-width:480px){
-    header.cover{ padding:30px 12px 22px; }
-    .card .ja{ font-size:17px; }
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="layout">
 
-  <header class="cover">
-    <div class="seal">旅</div>
-    <h1 class="title">旅日會話手帳</h1>
-    <p class="subtitle">Travel Japan · Phrase Notebook</p>
-    <div class="progress-row">
-      <div class="progress-label">
-        <span id="progress-text">已蓋 0 / 0 個印章</span>
-        <span id="progress-pct">0%</span>
+  <header class="wall">
+    <h1>旅日會話手帳</h1>
+    <p class="lead">出發前練習，到了日本點一下就唸給對方聽。</p>
+
+    <section class="sign" id="sign" aria-label="練習看板">
+      <div class="sign-face" id="sign-face" aria-live="polite">
+        <span class="no" id="sign-no"></span>
+        <p class="sign-ja" id="sign-ja" lang="ja"></p>
+        <p class="sign-ro" id="sign-ro" lang="ja-Latn"></p>
+        <p class="sign-zh" id="sign-zh"></p>
       </div>
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="sign-band"></div>
+      <div class="sign-ways">
+        <button class="way" id="prev-btn" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 0v12L1 6z"/></svg><span lang="ja"></span></button>
+        <button class="way" id="next-btn" type="button"><span lang="ja"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0v12l10-6z"/></svg></button>
+      </div>
+    </section>
+
+    <div class="wall-actions">
+      <button class="btn btn-main" id="draw-btn" type="button">抽一句</button>
+      <button class="btn" id="replay-btn" type="button">聽發音</button>
+    </div>
+
+    <div class="progress">
+      <p id="progress-text"></p>
+      <div class="strip" id="strip" aria-hidden="true"></div>
     </div>
   </header>
 
-  <div class="draw-box">
-    <span class="draw-label">🎋 今日一句 · 抽一句練習</span>
-    <div class="draw-content" id="draw-content">
-      <div class="ja" lang="ja">…</div>
-      <div class="ro mono">…</div>
-      <div class="zh" lang="zh-Hant">點下方按鈕抽一句</div>
+  <main id="main">
+    <div class="finder">
+      <div class="search"><input type="search" id="search" placeholder="搜尋中文、日文或羅馬拼音" aria-label="搜尋短句" autocomplete="off"></div>
+      <div class="tabs" id="tabs" role="group" aria-label="分類"></div>
     </div>
-    <button class="draw-btn" id="draw-btn" type="button">🎴 抽一句</button>
-    <button class="replay-btn" id="replay-btn" type="button" disabled>🔊 再聽一次</button>
-  </div>
 
-  <div class="search-row">
-    <input type="text" id="search" placeholder="搜尋日文、羅馬拼音或中文意思…" aria-label="搜尋短句">
-  </div>
+    <div class="routes" id="routes"></div>
 
-  <nav class="tabs" id="tabs" aria-label="分類"></nav>
+    <div class="empty" id="empty" hidden>
+      <p id="empty-text"></p>
+      <button class="btn" id="clear-btn" type="button">顯示全部短句</button>
+    </div>
 
-  <main class="grid" id="grid"></main>
-  <p class="empty-note" id="empty-note" hidden>找不到符合的短句，換個關鍵字試試看。</p>
-
-  <footer class="note">
-    發音採用瀏覽器內建語音合成模擬，音色與真人發音略有差異，正式場合建議搭配真人發音再次確認。<br>
-    點右下角印章可標記「已練習」，進度會保存在此裝置上。<br>
-    開啟過一次後，沒有網路也能使用。
-  </footer>
+    <footer class="note">
+      <p>點短句可以聽發音。聲音由裝置內建的日文語音產生，和真人略有不同。</p>
+      <p>練熟了就蓋章，進度會保存在此裝置上。開啟過一次後，沒有網路也能使用。</p>
+    </footer>
+  </main>
 
 </div>
 
 <script>
 (function(){
   const CATS = [
-    {code:'ALL', label:'全部', kanji:'全', color:'var(--line-all)'},
-    {code:'GR',  label:'寒暄招呼', kanji:'礼', color:'var(--line-gr)'},
-    {code:'NM',  label:'數字',     kanji:'数', color:'var(--line-nm)'},
-    {code:'TR',  label:'交通',     kanji:'交', color:'var(--line-tr)'},
-    {code:'DN',  label:'餐廳用餐', kanji:'食', color:'var(--line-dn)'},
-    {code:'ST',  label:'住宿',     kanji:'宿', color:'var(--line-st)'},
-    {code:'SH',  label:'購物',     kanji:'買', color:'var(--line-sh)'},
-    {code:'SG',  label:'觀光',     kanji:'観', color:'var(--line-sg)'},
-    {code:'EM',  label:'緊急狀況', kanji:'急', color:'var(--line-em)'},
+    {code:'GR', label:'寒暄招呼', kanji:'礼'},
+    {code:'NM', label:'數字',     kanji:'数'},
+    {code:'TR', label:'交通',     kanji:'交'},
+    {code:'DN', label:'餐廳用餐', kanji:'食'},
+    {code:'ST', label:'住宿',     kanji:'宿'},
+    {code:'SH', label:'購物',     kanji:'買'},
+    {code:'SG', label:'觀光',     kanji:'観'},
+    {code:'EM', label:'緊急狀況', kanji:'急'},
   ];
 
   const PHRASES = [
@@ -562,37 +568,47 @@
     {id:59,cat:'EM', ja:'病院はどこですか？', ro:'Byouin wa doko desu ka?', zh:'醫院在哪裡？'},
   ];
 
-  const catByCode = Object.fromEntries(CATS.map(c => [c.code, c]));
+  // 每條路線依原本順序編站號
+  const LINES = CATS.map(cat => ({
+    ...cat,
+    color: `var(--line-${cat.code.toLowerCase()})`,
+    stops: PHRASES.filter(p => p.cat === cat.code),
+  }));
+  const lineByCode = Object.fromEntries(LINES.map(line => [line.code, line]));
+  LINES.forEach(line => line.stops.forEach((p, i) => { p.no = String(i + 1).padStart(2, '0'); }));
+  const phraseById = new Map(PHRASES.map(p => [p.id, p]));
+
   let currentCat = 'ALL';
   let query = '';
   let stamped = new Set();
+  let current = PHRASES[Math.floor(Math.random() * PHRASES.length)];
   const canSpeak = 'speechSynthesis' in window;
 
-  const tabsEl = document.getElementById('tabs');
-  const gridEl = document.getElementById('grid');
-  const emptyEl = document.getElementById('empty-note');
-  const searchEl = document.getElementById('search');
-  const progressText = document.getElementById('progress-text');
-  const progressPct = document.getElementById('progress-pct');
-  const progressFill = document.getElementById('progress-fill');
-  const drawBtn = document.getElementById('draw-btn');
-  const replayBtn = document.getElementById('replay-btn');
-  const drawContent = document.getElementById('draw-content');
-  let currentDraw = null;
+  const $ = id => document.getElementById(id);
+  const signEl = $('sign'), faceEl = $('sign-face'), prevBtn = $('prev-btn'), nextBtn = $('next-btn');
+  const tabsEl = $('tabs'), routesEl = $('routes'), emptyEl = $('empty'), searchEl = $('search'), stripEl = $('strip');
 
-  const speakerSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>';
+  const speakerSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.7 5.5a9 9 0 0 1 0 13"/></svg>';
+  const noHtml = p => `<b>${p.cat}</b><i>${p.no}</i>`;
 
-  function speak(text){
+  /* ---------- 發音 ---------- */
+  function speak(text, btn){
     if(!canSpeak) return;
+    const clear = () => btn && btn.classList.remove('is-speaking');
     try{
       window.speechSynthesis.cancel();
+      document.querySelectorAll('.is-speaking').forEach(el => el.classList.remove('is-speaking'));
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'ja-JP';
       u.rate = 0.88;
+      u.onstart = () => btn && btn.classList.add('is-speaking');
+      u.onend = clear;
+      u.onerror = clear;
       window.speechSynthesis.speak(u);
-    }catch(e){ /* speech synthesis unavailable */ }
+    }catch(e){ clear(); }
   }
 
+  /* ---------- 進度 ---------- */
   // GitHub Pages 上同一帳號的網站共用 localStorage，所以名稱要帶專案前綴
   const STORAGE_KEY = 'japan-travel-phrases:stamped';
 
@@ -600,8 +616,7 @@
     try{
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if(!Array.isArray(saved)) return;
-      const validIds = new Set(PHRASES.map(p => p.id));
-      stamped = new Set(saved.filter(id => validIds.has(id)));
+      stamped = new Set(saved.filter(id => phraseById.has(id)));
     }catch(e){ /* 無法讀取時從零開始 */ }
   }
 
@@ -611,109 +626,157 @@
     }catch(e){ /* 無痕模式或空間不足時不保存 */ }
   }
 
-  function renderTabs(){
-    tabsEl.innerHTML = CATS.map(c => `
-      <button class="tab ${c.code===currentCat?'active':''}" data-code="${c.code}" style="--tab-color:${c.color}">
-        <span class="code">${c.code}</span>${c.label}
-      </button>
-    `).join('');
-    tabsEl.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentCat = btn.dataset.code;
-        renderTabs();
-        renderGrid();
-      });
+  const doneIn = line => line.stops.filter(p => stamped.has(p.id)).length;
+
+  function renderProgress(){
+    $('progress-text').textContent = `已蓋 ${stamped.size} / ${PHRASES.length} 個印章`;
+    LINES.forEach((line, i) => {
+      const done = doneIn(line);
+      stripEl.children[i].style.setProperty('--done', `${done / line.stops.length * 100}%`);
+      const count = routesEl.querySelector(`[data-count="${line.code}"]`);
+      if(count) count.textContent = `已蓋 ${done} / ${line.stops.length}`;
     });
   }
 
+  /* ---------- 站名標 ---------- */
+  function renderSign(){
+    const line = lineByCode[current.cat];
+    const at = line.stops.indexOf(current);
+    signEl.style.setProperty('--line', line.color);
+    $('sign-no').innerHTML = noHtml(current);
+    $('sign-ja').textContent = current.ja;
+    $('sign-ja').classList.toggle('is-long', current.ja.length > 10);
+    $('sign-ro').textContent = current.ro;
+    $('sign-zh').textContent = current.zh;
+    [[prevBtn, line.stops[at - 1], '上一句'], [nextBtn, line.stops[at + 1], '下一句']].forEach(([btn, p, label]) => {
+      btn.disabled = !p;
+      btn.querySelector('span').textContent = p ? p.ja : '';
+      btn.setAttribute('aria-label', p ? `${label}：${p.zh}` : label);
+    });
+  }
+
+  function showOnSign(p){
+    current = p;
+    renderSign();
+    faceEl.classList.remove('is-flipping');
+    void faceEl.offsetWidth; // 重新觸發翻牌動畫
+    faceEl.classList.add('is-flipping');
+    speak(p.ja);
+  }
+
+  function step(offset){
+    const { stops } = lineByCode[current.cat];
+    const p = stops[stops.indexOf(current) + offset];
+    if(p) showOnSign(p);
+  }
+
+  function draw(){
+    const others = PHRASES.filter(p => p !== current);
+    showOnSign(others[Math.floor(Math.random() * others.length)]);
+  }
+
+  /* ---------- 路線 ---------- */
   function matchesQuery(p){
-    if(!query) return true;
     const q = query.toLowerCase();
-    return p.ja.toLowerCase().includes(q) || p.ro.toLowerCase().includes(q) || p.zh.toLowerCase().includes(q);
+    return !q || [p.ja, p.ro, p.zh].some(text => text.toLowerCase().includes(q));
   }
 
-  function cardHtml(p){
-    const cat = catByCode[p.cat];
-    const isStamped = stamped.has(p.id);
+  function stopHtml(p, line){
+    const on = stamped.has(p.id);
+    const tilt = (p.id * 7) % 25 - 14; // 每個印章角度略有不同，但固定不變
     return `
-      <article class="card">
-        <span class="cat-chip" style="--chip-color:${cat.color}">${cat.code}</span>
-        <div class="ja" lang="ja">${p.ja}</div>
-        <div class="ro mono">${p.ro}</div>
-        <div class="zh" lang="zh-Hant">${p.zh}</div>
-        <div class="actions">
-          <button class="speak-btn" data-speak="${encodeURIComponent(p.ja)}" ${canSpeak?'':'disabled title="此裝置沒有可用的日文語音"'}>
-            ${speakerSvg}<span>發音</span>
+      <li class="stop ${on ? 'is-stamped' : ''}">
+        <span class="no" aria-hidden="true">${noHtml(p)}</span>
+        <button class="say" type="button" data-say="${p.id}" ${canSpeak ? '' : 'disabled'}>
+          <span class="ja" lang="ja">${p.ja}${canSpeak ? speakerSvg : ''}</span>
+          <span class="ro" lang="ja-Latn">${p.ro}</span>
+          <span class="zh">${p.zh}</span>
+        </button>
+        <span class="stamp-btn-wrap">
+          <button class="stamp-btn ${on ? 'stamped' : ''}" type="button" data-stamp="${p.id}" style="--tilt:${tilt}deg" aria-pressed="${on}" aria-label="蓋章：${p.zh}">
+            <span class="todo">蓋章</span><span class="done" lang="ja">${line.kanji}</span>
           </button>
-          <button class="stamp-btn ${isStamped?'stamped':''}" data-id="${p.id}" aria-pressed="${isStamped}" aria-label="標記已練習：${p.ja}">
-            ${cat.kanji}
-          </button>
-        </div>
-      </article>
-    `;
+        </span>
+      </li>`;
   }
 
-  function renderGrid(){
-    const list = PHRASES.filter(p => (currentCat==='ALL' || p.cat===currentCat) && matchesQuery(p));
-    gridEl.innerHTML = list.map(cardHtml).join('');
-    emptyEl.hidden = list.length > 0;
+  function renderRoutes(){
+    let total = 0;
+    routesEl.innerHTML = LINES
+      .filter(line => currentCat === 'ALL' || line.code === currentCat)
+      .map(line => {
+        const stops = line.stops.filter(matchesQuery);
+        total += stops.length;
+        return stops.length ? `
+          <section class="route" style="--line:${line.color}">
+            <div class="route-head"><h2>${line.label}</h2><p data-count="${line.code}"></p></div>
+            <ol>${stops.map(p => stopHtml(p, line)).join('')}</ol>
+          </section>` : '';
+      }).join('');
+    emptyEl.hidden = total > 0;
+    if(!total){
+      const where = currentCat === 'ALL' ? '' : `「${lineByCode[currentCat].label}」裡`;
+      $('empty-text').textContent = `${where}找不到「${query}」。換個說法，或用羅馬拼音搜尋看看。`;
+    }
+    renderProgress();
+  }
 
-    gridEl.querySelectorAll('.speak-btn').forEach(btn => {
-      btn.addEventListener('click', () => speak(decodeURIComponent(btn.dataset.speak)));
-    });
-    gridEl.querySelectorAll('.stamp-btn').forEach(btn => {
-      btn.addEventListener('click', () => toggleStamp(btn));
-    });
+  function selectCat(code){
+    currentCat = code;
+    tabsEl.querySelectorAll('.tab').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.code === code)));
+    renderRoutes();
+    // 已經往下捲時，回到這條路線的起點
+    const mainTop = $('main').getBoundingClientRect().top + window.scrollY;
+    if(window.scrollY > mainTop) window.scrollTo(0, mainTop);
   }
 
   function toggleStamp(btn){
-    const id = Number(btn.dataset.id);
-    if(stamped.has(id)){
-      stamped.delete(id);
-      btn.classList.remove('stamped', 'just-stamped');
-      btn.setAttribute('aria-pressed', 'false');
-    }else{
-      stamped.add(id);
-      btn.classList.add('stamped', 'just-stamped');
-      btn.setAttribute('aria-pressed', 'true');
-      btn.addEventListener('animationend', () => btn.classList.remove('just-stamped'), {once:true});
-    }
+    const id = Number(btn.dataset.stamp);
+    const on = !stamped.has(id);
+    if(on) stamped.add(id); else stamped.delete(id);
+    btn.classList.toggle('stamped', on);
+    btn.classList.toggle('just-stamped', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.closest('.stop').classList.toggle('is-stamped', on);
     renderProgress();
     saveProgress();
   }
 
-  function renderProgress(){
-    const total = PHRASES.length;
-    const done = stamped.size;
-    const pct = total ? Math.round((done/total)*100) : 0;
-    progressText.textContent = `已蓋 ${done} / ${total} 個印章`;
-    progressPct.textContent = `${pct}%`;
-    progressFill.style.width = `${pct}%`;
-  }
-
-  function drawPhrase(){
-    const p = PHRASES[Math.floor(Math.random()*PHRASES.length)];
-    currentDraw = p;
-    drawContent.querySelector('.ja').textContent = p.ja;
-    drawContent.querySelector('.ro').textContent = p.ro;
-    drawContent.querySelector('.zh').textContent = p.zh;
-    replayBtn.disabled = !canSpeak;
-    if(canSpeak) speak(p.ja);
-  }
-
-  searchEl.addEventListener('input', (e) => {
-    query = e.target.value.trim();
-    renderGrid();
+  /* ---------- 事件 ---------- */
+  routesEl.addEventListener('click', (e) => {
+    const say = e.target.closest('.say');
+    const stamp = e.target.closest('.stamp-btn');
+    if(say) speak(phraseById.get(Number(say.dataset.say)).ja, say);
+    if(stamp) toggleStamp(stamp);
   });
-  drawBtn.addEventListener('click', drawPhrase);
-  replayBtn.addEventListener('click', () => {
-    if(currentDraw) speak(currentDraw.ja);
+  tabsEl.addEventListener('click', (e) => {
+    const tab = e.target.closest('.tab');
+    if(!tab) return;
+    selectCat(tab.dataset.code);
+    tab.scrollIntoView({ block:'nearest', inline:'center' });
   });
+  searchEl.addEventListener('input', () => {
+    query = searchEl.value.trim();
+    renderRoutes();
+  });
+  $('clear-btn').addEventListener('click', () => {
+    query = searchEl.value = '';
+    selectCat('ALL');
+    searchEl.focus();
+  });
+  $('draw-btn').addEventListener('click', draw);
+  $('replay-btn').addEventListener('click', () => speak(current.ja));
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
 
+  /* ---------- 啟動 ---------- */
+  tabsEl.innerHTML = '<button class="tab" type="button" data-code="ALL" aria-pressed="true"><span class="no" aria-hidden="true"><b>全</b></span>全部</button>'
+    + LINES.map(line => `<button class="tab" type="button" data-code="${line.code}" aria-pressed="false" style="--line:${line.color}"><span class="no" aria-hidden="true"><b>${line.code}</b></span>${line.label}</button>`).join('');
+  stripEl.innerHTML = LINES.map(line => `<span style="--line:${line.color};--n:${line.stops.length}"></span>`).join('');
+  $('replay-btn').disabled = !canSpeak;
   loadProgress();
-  renderTabs();
-  renderGrid();
-  renderProgress();
+  renderSign();
+  renderRoutes();
 
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(() => { /* 不支援離線時仍可正常使用 */ });
