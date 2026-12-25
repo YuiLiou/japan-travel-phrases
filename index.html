@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>旅日會話手帳｜Japan Travel Phrasebook</title>
-<meta name="description" content="上百句日本旅遊短句，分交通、餐廳、住宿、購物等 8 類，可聽發音、抽句練習、蓋章記錄進度，離線也能用。">
+<meta name="description" content="上百句日本旅遊短句，用闖關的方式練習，每課最多 5 句。可聽發音、答題、蓋章記錄進度，離線也能用。">
 <meta name="theme-color" content="#ffd200">
 <link rel="canonical" href="https://yuiliou.github.io/japan-travel-phrases/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="旅日會話手帳｜Japan Travel Phrasebook">
-<meta property="og:description" content="上百句日本旅遊短句，分交通、餐廳、住宿、購物等 8 類，可聽發音、抽句練習、蓋章記錄進度，離線也能用。">
+<meta property="og:description" content="上百句日本旅遊短句，用闖關的方式練習，每課最多 5 句。可聽發音、答題、蓋章記錄進度，離線也能用。">
 <meta property="og:url" content="https://yuiliou.github.io/japan-travel-phrases/">
-<meta property="og:image" content="https://yuiliou.github.io/japan-travel-phrases/og-cover.png?v=2">
+<meta property="og:image" content="https://yuiliou.github.io/japan-travel-phrases/og-cover.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -21,17 +21,21 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&amp;family=M+PLUS+Rounded+1c:wght@500;800&amp;display=swap">
 <style>
-  /* 設計概念：日本車站。分類是路線，短句是車站，印章是車站紀念章。 */
+  /* 設計概念：日本車站 × 闖關練習。分類是路線，每一課是一站，學完就蓋紀念章。 */
   :root{
     --sign:#ffd200;      /* 出口標示黃 */
-    --sign-deep:#e3b100;
-    --ink:#17191e;
-    --ink-soft:#555b66;
-    --plate:#ffffff;
-    --platform:#e3e7ea;  /* 月台水泥灰 */
-    --rule:#c3cad0;
+    --sign-deep:#d6a800;
+    --ink:#262b38;
+    --ink-soft:#5c6472;
+    --paper:#ffffff;
+    --mist:#f3f5f7;
+    --edge:#dce1e6;
+    --edge-deep:#c6cdd5;
+    --ok:#1b7f37;  --ok-deep:#125a26;  --ok-bg:#dcf5e1;
+    --bad:#c81e2c; --bad-deep:#941520; --bad-bg:#ffe2e3;
+    --pick:#1f6fc4; --pick-bg:#e4f1ff;
 
     --line-gr:#00759b;
     --line-nm:#7b3fa8;
@@ -42,30 +46,185 @@
     --line-sg:#7d5a00;
     --line-em:#cc0a1e;
 
-    --font-zh:'Noto Sans TC', 'PingFang TC', sans-serif;
-    --font-ja:'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans TC', sans-serif;
-    --gutter:20px;
+    --font-zh:'Chiron GoRound TC', 'PingFang TC', sans-serif;
+    --font-ja:'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Chiron GoRound TC', sans-serif;
+    --gutter:18px;
+    --bar:58px;
+    --nav:70px;
   }
 
   *, *::before, *::after{ box-sizing:border-box; }
   html{ color-scheme:light; -webkit-text-size-adjust:100%; }
   body{
     margin:0;
-    background:var(--platform);
+    padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom));
+    background:var(--paper);
     color:var(--ink);
     font-family:var(--font-zh);
+    font-weight:500;
     line-height:1.6;
   }
   button, input{ font:inherit; color:inherit; }
   button{ cursor:pointer; touch-action:manipulation; }
-  h1, h2, p, ol{ margin:0; padding:0; }
-  ol{ list-style:none; }
+  h1, h2, h3, p, ol, ul{ margin:0; padding:0; }
+  ol, ul{ list-style:none; }
   [hidden]{ display:none !important; }
   [lang="ja"], [lang="ja-Latn"]{ font-family:var(--font-ja); }
   [lang="ja"]{ word-break:auto-phrase; }
   :focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
 
-  /* ---------- 站號：所有分類代號共用的標誌 ---------- */
+  /* ---------- 按鈕：有厚度，按下去會沉 ---------- */
+  .btn{
+    --face:var(--paper); --side:var(--edge-deep);
+    min-height:50px;
+    padding:10px 20px;
+    border:2px solid var(--side);
+    border-radius:16px;
+    background:var(--face);
+    box-shadow:0 4px 0 var(--side);
+    font-size:18px;
+    font-weight:700;
+    transition:transform .06s, box-shadow .06s;
+  }
+  .btn-main{ --face:var(--sign); --side:var(--sign-deep); border-color:var(--face); }
+  .btn-ok{ --face:var(--ok); --side:var(--ok-deep); border-color:var(--face); color:#fff; }
+  .btn-bad{ --face:var(--bad); --side:var(--bad-deep); border-color:var(--face); color:#fff; }
+  .btn:not(:disabled):active{ transform:translateY(4px); box-shadow:0 0 0 var(--side); }
+  .btn:disabled{ --face:var(--edge); --side:var(--edge); border-color:var(--edge); box-shadow:none; color:var(--ink-soft); cursor:not-allowed; }
+
+  /* ---------- 頂列與主選單 ---------- */
+  .bar{
+    position:sticky;
+    top:0;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    height:var(--bar);
+    padding:0 var(--gutter);
+    background:var(--sign);
+  }
+  h1{ font-size:20px; font-weight:900; line-height:1.2; white-space:nowrap; }
+  .stats{ display:flex; gap:14px; font-size:17px; font-weight:900; font-variant-numeric:tabular-nums; }
+  .stats li{ display:flex; align-items:center; gap:5px; }
+  .stats svg{ width:24px; height:24px; }
+  .nav{
+    position:fixed;
+    inset:auto 0 0 0;
+    z-index:5;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:6px;
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+    background:var(--paper);
+    border-top:2px solid var(--edge);
+  }
+  .nav a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:54px;
+    border:2px solid transparent;
+    border-radius:14px;
+    color:var(--ink-soft);
+    font-size:13px;
+    font-weight:700;
+    line-height:1.3;
+    text-decoration:none;
+  }
+  .nav svg{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .nav a[aria-current]{ background:#fff6cc; border-color:var(--sign-deep); color:var(--ink); }
+
+  .view{ max-width:640px; margin:0 auto; }
+
+  /* ---------- 學習路線 ---------- */
+  .unit{ padding:0 var(--gutter); }
+  .unit-head{
+    position:sticky;
+    top:calc(var(--bar) + 8px);
+    z-index:3;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:16px;
+    padding:12px 12px 12px 18px;
+    border-radius:16px;
+    background:var(--line);
+    box-shadow:0 4px 0 color-mix(in srgb, var(--line) 72%, black);
+    color:#fff;
+  }
+  .unit-head h2{ font-size:22px; font-weight:700; line-height:1.25; }
+  .unit-head p{ font-size:14px; font-weight:700; }
+  .unit-head a{
+    flex:none;
+    display:grid;
+    place-items:center;
+    min-height:44px;
+    padding:0 14px;
+    border:2px solid rgba(255,255,255,.55);
+    border-radius:12px;
+    color:#fff;
+    font-size:15px;
+    font-weight:700;
+    text-decoration:none;
+  }
+  .unit-head a:focus-visible{ outline-color:#fff; outline-offset:-5px; }
+  .path{ position:relative; width:300px; margin:34px auto 38px; }
+  .rail{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke-linecap:round; stroke-width:14; }
+  .rail path{ stroke:var(--edge); }
+  .rail .is-done{ stroke:var(--line); }
+  .node{
+    position:absolute;
+    width:76px; height:70px;
+    margin:-35px 0 0 -38px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:var(--paper);
+    box-shadow:inset 0 0 0 5px var(--line), 0 7px 0 color-mix(in srgb, var(--line) 72%, black);
+    color:var(--line);
+    font-family:var(--font-ja);
+    font-size:27px;
+    font-weight:800;
+    line-height:1;
+    transition:transform .06s, box-shadow .06s;
+  }
+  .node.is-done, .node.is-current{ background:var(--line); color:#fff; }
+  .node:active{ transform:translateY(7px); box-shadow:inset 0 0 0 5px var(--line), 0 0 0 var(--line); }
+  .node:focus-visible{ outline-offset:11px; }
+  .node svg{ width:34px; height:34px; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; }
+  .node-bubble{
+    position:absolute;
+    z-index:1;
+    transform:translate(-50%, -100%);
+    margin-top:-46px;
+    padding:6px 16px;
+    border:2px solid var(--edge-deep);
+    border-radius:12px;
+    background:var(--paper);
+    color:var(--line);
+    font-size:17px;
+    font-weight:900;
+    white-space:nowrap;
+    pointer-events:none;
+    animation:bob 1s ease-in-out infinite alternate;
+  }
+  .node-bubble::after, .bubble::after{
+    content:'';
+    position:absolute;
+    width:12px; height:12px;
+    background:inherit;
+    border:solid var(--edge-deep);
+    border-width:0 2px 2px 0;
+  }
+  .node-bubble::after{ left:50%; bottom:-7px; margin-left:-6px; transform:rotate(45deg); }
+  .path .cat{ position:absolute; width:104px; margin:-52px 0 0 -52px; }
+  .cat{ display:block; }
+
+  /* ---------- 站號 ---------- */
   .no{
     flex:none;
     display:inline-grid;
@@ -73,154 +232,40 @@
     justify-items:center;
     width:42px; height:42px;
     border:4px solid var(--line, var(--ink));
-    border-radius:9px;
-    background:var(--plate);
+    border-radius:12px;
+    background:var(--paper);
     color:var(--ink);
     font-family:var(--font-ja);
-    font-weight:900;
+    font-weight:800;
     line-height:1;
   }
-  .no b{ font-size:10px; font-weight:900; }
+  .no b{ font-size:10px; font-weight:800; }
   .no i{ font-size:16px; font-style:normal; font-variant-numeric:tabular-nums; }
 
-  /* ---------- 黃色標示牆 ---------- */
-  .wall{
-    position:relative;
-    background:var(--sign);
-    padding:26px var(--gutter) 48px;
-  }
-  /* 月台邊緣的導盲磚，分隔標示牆與路線 */
-  .wall::after{
-    content:'';
-    position:absolute;
-    inset:auto 0 0 0;
-    height:24px;
-    background:
-      radial-gradient(circle at 50% 42%, #ffe98a 0 2.6px, #c99700 3.2px 4px, transparent 4.6px) 0 0 / 12px 12px,
-      var(--sign-deep);
-  }
-  h1{
-    font-size:clamp(32px, 9.4vw, 42px);
-    font-weight:900;
-    line-height:1.15;
-    letter-spacing:.02em;
-  }
-  .lead{ margin-top:6px; font-size:15px; font-weight:500; }
-
-  /* ---------- 站名標 ---------- */
-  .sign{
-    margin-top:18px;
-    background:var(--plate);
-    border-radius:4px;
-    box-shadow:0 0 0 3px var(--ink), 0 10px 0 -2px rgba(23,25,30,.22);
-    overflow:hidden;
-    text-align:center;
-  }
-  .sign-face{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    min-height:222px;
-    padding:16px 14px 14px;
-    transform-origin:50% 0;
-  }
-  .sign-ja{
-    margin-top:10px;
-    font-size:31px;
-    font-weight:900;
-    line-height:1.25;
-    text-wrap:balance;
-    overflow-wrap:anywhere;
-  }
-  .sign-ja.is-long{ font-size:24px; }
-  .sign-ro{ overflow-wrap:anywhere; margin-top:4px; font-size:15px; font-weight:500; line-height:1.4; text-wrap:balance; }
-  .sign-zh{ margin-top:6px; font-size:16px; font-weight:700; line-height:1.4; }
-  .sign-band{
-    position:relative;
-    height:18px;
-    background:var(--line);
-    transform-origin:0 50%;
-  }
-  .sign-band::after{
-    content:'';
-    position:absolute;
-    left:50%; top:0;
-    width:18px; height:18px;
-    margin-left:-9px;
-    background:var(--plate);
-    border:4px solid var(--ink);
-  }
-  .sign-ways{ display:grid; grid-template-columns:1fr 1fr; }
-  .way{
-    min-width:0;
-    min-height:48px;
-    padding:6px 12px;
-    border:0;
-    background:none;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:14px;
-    font-weight:700;
-  }
-  .way:last-child{ justify-content:flex-end; }
-  .way span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .way svg{ flex:none; width:12px; height:12px; fill:var(--line); }
-  .way:disabled{ visibility:hidden; }
-  .way:focus-visible{ outline-offset:-4px; }
-
-  .wall-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
-  .btn{
-    min-height:48px;
-    padding:8px 16px;
-    border:3px solid var(--ink);
-    border-radius:4px;
-    background:transparent;
-    font-size:16px;
-    font-weight:700;
-  }
-  .btn-main{ background:var(--ink); color:var(--sign); }
-  .btn:active{ transform:translateY(2px); }
-  .btn:disabled{ opacity:.45; cursor:not-allowed; }
-
-  .progress{ margin-top:18px; font-size:15px; font-weight:700; }
-  .strip{ display:flex; gap:3px; margin-top:6px; }
+  /* ---------- 短句：搜尋與選線 ---------- */
+  .progress{ padding:18px var(--gutter) 4px; font-size:16px; font-weight:900; }
+  .strip{ display:flex; gap:4px; margin-top:6px; }
   .strip span{
     flex:var(--n) 1 0;
-    height:12px;
-    background:linear-gradient(var(--line), var(--line)) 0 0 / var(--done, 0%) 100% no-repeat, var(--plate);
+    height:14px;
+    border-radius:7px;
+    background:linear-gradient(var(--line), var(--line)) 0 0 / var(--done, 0%) 100% no-repeat, var(--edge);
     transition:background-size .4s ease;
   }
-
-  /* ---------- 搜尋與選線 ---------- */
-  .finder{
-    position:sticky;
-    top:0;
-    z-index:2;
-    padding:12px 0 10px;
-    background:var(--platform);
-    border-bottom:1px solid var(--rule);
-  }
+  .finder{ position:sticky; top:var(--bar); z-index:3; padding:12px 0 8px; background:var(--paper); border-bottom:2px solid var(--edge); }
   .search{ padding:0 var(--gutter); }
   .search input{
     width:100%;
-    height:46px;
-    padding:0 14px;
-    border:2px solid var(--ink);
-    border-radius:4px;
-    background:var(--plate);
+    height:48px;
+    padding:0 16px;
+    border:2px solid var(--edge-deep);
+    border-radius:14px;
+    background:var(--mist);
     font-size:16px;
   }
+  .search input:focus-visible{ outline:none; border-color:var(--ink); background:var(--paper); }
   .search input::placeholder{ color:var(--ink-soft); opacity:1; }
-  .tabs{
-    display:flex;
-    gap:6px;
-    margin-top:10px;
-    padding:4px var(--gutter);
-    overflow-x:auto;
-    scrollbar-width:none;
-  }
+  .tabs{ display:flex; gap:6px; margin-top:8px; padding:4px var(--gutter); overflow-x:auto; scrollbar-width:none; }
   .tabs::-webkit-scrollbar{ display:none; }
   .tab{
     flex:none;
@@ -228,161 +273,266 @@
     align-items:center;
     gap:7px;
     min-height:44px;
-    padding:4px 12px 4px 6px;
-    border:0;
-    border-radius:4px;
+    padding:4px 13px 4px 6px;
+    border:2px solid transparent;
+    border-radius:14px;
     background:transparent;
     font-size:15px;
     font-weight:700;
     white-space:nowrap;
   }
-  .tab .no{ width:32px; height:32px; border-width:3px; border-radius:7px; }
+  .tab .no{ width:32px; height:32px; border-width:3px; border-radius:9px; }
   .tab .no b{ font-size:12px; }
-  .tab[aria-pressed="true"]{ background:var(--ink); color:var(--plate); }
+  .tab[aria-pressed="true"]{ background:#fff6cc; border-color:var(--sign-deep); }
   .tab:focus-visible{ outline-offset:-3px; }
 
-  /* ---------- 路線 ---------- */
   .routes{ padding:0 var(--gutter); }
-  .route{ padding-top:28px; }
-  .route-head{ display:flex; align-items:baseline; gap:12px; padding-bottom:10px; }
-  .route-head h2{ font-size:26px; font-weight:900; line-height:1.2; }
-  .route-head p{ font-size:14px; font-weight:500; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
-
-  .stop{
-    position:relative;
-    display:grid;
-    grid-template-columns:54px minmax(0, 1fr) 66px;
-    align-items:center;
-  }
-  /* 貫穿各站的路線，頭尾兩站只畫一半 */
-  .stop::before{
-    content:'';
-    position:absolute;
-    left:16px; top:0; bottom:0;
-    width:10px;
-    background:var(--line);
-  }
+  .route{ padding-top:26px; }
+  .route-head{ display:flex; align-items:baseline; gap:12px; padding-bottom:8px; }
+  .route-head h2{ font-size:25px; font-weight:900; line-height:1.2; }
+  .route-head p{ font-size:14px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .stop{ position:relative; display:grid; grid-template-columns:54px minmax(0, 1fr) 66px; align-items:center; }
+  .stop::before{ content:''; position:absolute; left:16px; top:0; bottom:0; width:10px; background:var(--line); }
   .stop:first-child::before{ top:50%; }
   .stop:last-child::before{ bottom:50%; }
   .stop:only-child::before{ display:none; }
   .stop > .no{ position:relative; transition:background .2s, color .2s; }
-  .stop.is-stamped > .no{ background:var(--line); color:var(--plate); }
-  .stop + .stop .say, .stop + .stop .stamp-btn-wrap{ border-top:1px solid var(--rule); }
-
-  .say{
-    display:block;
-    width:100%;
-    height:100%;
-    padding:14px 0;
-    border:0;
-    background:none;
-    text-align:left;
-  }
+  .stop.is-stamped > .no{ background:var(--line); color:#fff; }
+  .stop + .stop .say, .stop + .stop .stamp-btn-wrap{ border-top:2px solid var(--edge); }
+  .say{ display:block; width:100%; height:100%; padding:14px 0; border:0; background:none; text-align:left; }
   .say:disabled{ cursor:default; color:inherit; }
   .say span{ display:block; }
-  .say .ja{ font-size:20px; font-weight:700; line-height:1.35; }
-  .say .ro{ font-size:14px; font-weight:500; color:var(--ink-soft); line-height:1.45; }
+  .say .ja{ font-size:20px; font-weight:800; line-height:1.35; }
+  .say .ro{ font-size:14px; color:var(--ink-soft); line-height:1.45; }
   .say .zh{ margin-top:2px; font-size:15px; line-height:1.5; }
-  .say svg{
-    display:inline-block;
-    width:18px; height:18px;
-    margin-left:6px;
-    vertical-align:-2px;
-    fill:none; stroke:var(--line); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;
-  }
-  .say.is-speaking .ja{ color:var(--line); }
-  .say.is-speaking .wave{ animation:wave .7s ease-in-out infinite alternate; }
+  .speaker{ display:inline-block; width:20px; height:20px; margin-left:6px; vertical-align:-3px; fill:none; stroke:var(--line); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .tail{ font-style:normal; white-space:nowrap; }
+  .is-speaking .ja{ color:var(--line); }
+  .is-speaking .wave{ animation:wave .7s ease-in-out infinite alternate; }
 
   .stamp-btn-wrap{ height:100%; display:grid; align-items:center; justify-items:end; }
-  .stamp-btn{
-    width:54px; height:54px;
-    padding:0;
-    border:2px dashed #8b949d;
-    border-radius:50%;
-    background:none;
-    color:var(--ink-soft);
-    font-size:13px;
-    font-weight:500;
-    line-height:1;
-  }
+  .stamp-btn{ width:54px; height:54px; padding:0; border:2px dashed #8b949d; border-radius:50%; background:none; color:var(--ink-soft); font-size:13px; font-weight:700; line-height:1; }
   .stamp-btn .done{ display:none; }
-  .stamp-btn.stamped{
+  .stamp-btn.stamped, .stamp{
     border:3px solid var(--line);
-    box-shadow:inset 0 0 0 3px var(--platform), inset 0 0 0 4.5px var(--line);
+    box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px var(--line);
     color:var(--line);
     transform:rotate(var(--tilt));
   }
   .stamp-btn.stamped .todo{ display:none; }
-  .stamp-btn.stamped .done{ display:block; font-family:var(--font-ja); font-size:25px; font-weight:900; }
+  .stamp-btn.stamped .done{ display:block; font-family:var(--font-ja); font-size:25px; font-weight:800; }
+  .stamp{ display:grid; place-items:center; width:54px; height:54px; border-radius:50%; font-family:var(--font-ja); font-size:25px; font-weight:800; line-height:1; }
 
-  .empty{ padding:48px var(--gutter); max-width:32em; }
-  .empty p{ margin-bottom:16px; font-size:17px; font-weight:500; }
+  .empty{ padding:40px var(--gutter); max-width:32em; }
+  .empty p{ margin-bottom:16px; font-size:17px; font-weight:700; }
+  .note{ margin:36px var(--gutter) 0; padding:16px 0 32px; border-top:2px solid var(--edge); font-size:14px; line-height:1.75; color:var(--ink-soft); }
 
-  .note{
-    margin:44px var(--gutter) 0;
-    padding:16px 0 40px;
-    border-top:1px solid var(--rule);
-    font-size:14px;
-    line-height:1.75;
-    color:var(--ink-soft);
+  /* ---------- 抽一句：站名標 ---------- */
+  .draw{ padding:26px var(--gutter); }
+  .draw h2{ font-size:25px; font-weight:900; line-height:1.3; }
+  .sign{ margin-top:16px; border:3px solid var(--ink); border-radius:20px; background:var(--paper); box-shadow:0 6px 0 var(--ink); overflow:hidden; text-align:center; }
+  .sign-face{ display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:240px; padding:16px 14px 14px; transform-origin:50% 0; }
+  .sign-ja{ margin-top:10px; font-size:31px; font-weight:800; line-height:1.3; text-wrap:balance; overflow-wrap:anywhere; }
+  .sign-ja.is-long{ font-size:24px; }
+  .sign-ro{ margin-top:4px; font-size:15px; line-height:1.4; text-wrap:balance; overflow-wrap:anywhere; color:var(--ink-soft); }
+  .sign-zh{ margin-top:6px; font-size:17px; font-weight:700; line-height:1.4; }
+  .sign-band{ position:relative; height:18px; background:var(--line); }
+  .sign-band::after{ content:''; position:absolute; left:50%; top:0; width:18px; height:18px; margin-left:-9px; background:var(--paper); border:4px solid var(--ink); }
+  .sign-ways{ display:grid; grid-template-columns:1fr 1fr; }
+  .way{ min-width:0; min-height:50px; padding:6px 14px; border:0; background:none; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; }
+  .way:last-child{ justify-content:flex-end; }
+  .way span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .way svg{ flex:none; width:12px; height:12px; fill:var(--line); }
+  .way:disabled{ visibility:hidden; }
+  .way:focus-visible{ outline-offset:-5px; }
+  .draw-actions{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
+
+  /* ---------- 上課 ---------- */
+  .lesson{
+    width:100%; height:100%;
+    max-width:none; max-height:none;
+    margin:0; padding:0; border:0;
+    background:var(--paper);
+    color:inherit;
   }
+  .lesson[open]{ display:flex; flex-direction:column; }
+  .lesson-top{ flex:none; display:flex; align-items:center; gap:12px; width:100%; max-width:680px; margin:0 auto; padding:12px var(--gutter) 4px 10px; }
+  .icon-btn{ flex:none; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:12px; background:none; }
+  .icon-btn svg{ width:24px; height:24px; fill:none; stroke:var(--ink-soft); stroke-width:3.4; stroke-linecap:round; }
+  .meter{ flex:1; height:16px; border-radius:8px; background:var(--edge); overflow:hidden; }
+  .meter i{ display:block; width:0; height:100%; border-radius:8px; background:var(--line); transition:width .35s ease; }
+  .lesson-body{ flex:1; min-height:0; overflow-y:auto; width:100%; max-width:640px; margin:0 auto; padding:14px var(--gutter) 24px; }
+  .lesson-body h2{ font-size:24px; font-weight:900; line-height:1.35; }
+  .lesson-body h2:focus{ outline:none; }
 
-  /* ---------- 動態：進站時色帶拉開，換句時翻牌，蓋章時落印 ---------- */
-  @keyframes band{ from{ transform:scaleX(0); } }
+  .intro li + li{ border-top:2px solid var(--edge); }
+  .intro{ margin-top:8px; }
+
+  .ask{ display:flex; align-items:flex-end; gap:6px; margin:12px 0 22px; }
+  .ask .cat{ flex:none; width:98px; }
+  .bubble{
+    position:relative;
+    flex:0 1 auto;
+    min-width:0;
+    margin:0 0 18px 10px;
+    padding:12px 16px;
+    border:2px solid var(--edge-deep);
+    border-radius:16px;
+    background:var(--paper);
+    text-align:left;
+  }
+  .bubble::after{ left:-8px; bottom:18px; transform:rotate(135deg); }
+  .bubble span{ display:block; }
+  .bubble .ja{ font-size:21px; font-weight:800; line-height:1.4; overflow-wrap:anywhere; }
+  .bubble .ro{ font-size:14px; color:var(--ink-soft); }
+  .bubble .zh{ font-size:19px; font-weight:700; line-height:1.45; }
+  .bubble .big{ display:flex; align-items:center; gap:10px; font-size:18px; font-weight:900; color:var(--line); }
+  .bubble .big .speaker{ width:38px; height:38px; margin:0; }
+
+  .options{ display:grid; gap:12px; }
+  .option{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    min-height:58px;
+    padding:9px 16px;
+    border:2px solid var(--edge-deep);
+    border-radius:16px;
+    background:var(--paper);
+    box-shadow:0 4px 0 var(--edge-deep);
+    text-align:left;
+    font-size:18px;
+    font-weight:700;
+    line-height:1.4;
+  }
+  .option:not(:disabled):active{ transform:translateY(4px); box-shadow:none; }
+  .option small{ display:block; font-size:14px; font-weight:500; color:var(--ink-soft); }
+  .option [lang="ja"]{ font-weight:800; }
+  .option kbd{ display:none; }
+  .option[aria-pressed="true"]{ background:var(--pick-bg); border-color:var(--pick); box-shadow:0 4px 0 var(--pick); }
+  .option.is-right{ background:var(--ok-bg); border-color:var(--ok); box-shadow:0 4px 0 var(--ok); }
+  .option.is-wrong{ background:var(--bad-bg); border-color:var(--bad); box-shadow:0 4px 0 var(--bad); }
+  .option:disabled{ cursor:default; color:inherit; }
+
+  .slots{ min-height:116px; margin-bottom:20px; padding:7px 0; display:flex; flex-wrap:wrap; align-content:flex-start; gap:8px;
+    background:repeating-linear-gradient(transparent 0 56px, var(--edge) 56px 58px); }
+  .bank{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 8px; }
+  .token{ min-height:44px; padding:6px 14px; border:2px solid var(--edge-deep); border-radius:12px; background:var(--paper); box-shadow:0 3px 0 var(--edge-deep); font-family:var(--font-ja); font-size:17px; font-weight:800; line-height:1.3; }
+  .token:not(:disabled):active{ transform:translateY(3px); box-shadow:none; }
+  .token.is-used{ visibility:hidden; }
+  .token:disabled{ color:inherit; cursor:default; }
+
+  .lesson-foot{ flex:none; border-top:2px solid var(--edge); padding:14px var(--gutter) calc(20px + env(safe-area-inset-bottom)); }
+  .lesson-foot > div{ max-width:592px; margin:0 auto; }
+  .lesson-foot .btn{ width:100%; }
+  .lesson-foot .btn + .btn{ margin-top:14px; }
+  .verdict p{ font-size:16px; line-height:1.5; }
+  .verdict .head{ font-size:21px; font-weight:900; }
+  .verdict:not(:empty){ padding-bottom:12px; }
+  .lesson-foot.is-ok{ background:var(--ok-bg); border-color:var(--ok-bg); color:#0f5524; }
+  .lesson-foot.is-bad{ background:var(--bad-bg); border-color:var(--bad-bg); color:#97101c; }
+
+  .result{ min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; }
+  .result .cat{ width:150px; }
+  .result h2{ font-size:29px; }
+  .result-stamps{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:16px 0; }
+  .result-stamps .stamp{ animation:stamp .34s ease-out both; animation-delay:calc(.25s + var(--i) * .16s); }
+  .result-facts{ display:flex; gap:12px; }
+  .result-facts li{ min-width:124px; padding:10px 14px; border:2px solid var(--edge-deep); border-radius:16px; font-size:14px; font-weight:700; color:var(--ink-soft); }
+  .result-facts b{ display:block; font-size:25px; font-weight:900; line-height:1.3; color:var(--ink); }
+
+  /* ---------- 動態 ---------- */
+  @keyframes bob{ to{ translate:0 -7px; } }
   @keyframes flap{ from{ transform:perspective(700px) rotateX(-88deg); } }
   @keyframes stamp{
-    0%{ transform:scale(1.7) rotate(var(--tilt)); opacity:0; }
-    60%{ transform:scale(.92) rotate(var(--tilt)); opacity:1; }
+    0%{ transform:scale(1.8) rotate(var(--tilt)); opacity:0; }
+    60%{ transform:scale(.9) rotate(var(--tilt)); opacity:1; }
   }
   @keyframes wave{ from{ opacity:.25; } }
-  .sign-band{ animation:band .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rise{ from{ transform:translateY(24px); opacity:0; } }
   .sign-face.is-flipping{ animation:flap .28s ease-out; }
   .stamp-btn.just-stamped{ animation:stamp .32s ease-out; }
+  .lesson-foot.is-ok .verdict, .lesson-foot.is-bad .verdict{ animation:rise .18s ease-out; }
 
   @media (hover:hover){
-    .tab:not([aria-pressed="true"]):hover{ background:rgba(23,25,30,.09); }
+    .nav a:not([aria-current]):hover, .tab:not([aria-pressed="true"]):hover, .icon-btn:hover{ background:var(--mist); }
+    .option:not(:disabled):not([aria-pressed="true"]):hover, .token:not(:disabled):hover{ background:var(--mist); }
     .way:hover span, .say:not(:disabled):hover .ja{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
     .stamp-btn:not(.stamped):hover{ border-color:var(--line); color:var(--line); }
+    .option{ position:relative; }
+    .option kbd{ display:grid; place-items:center; flex:none; width:30px; height:30px; border:2px solid var(--edge-deep); border-radius:9px; font:800 14px/1 var(--font-ja); color:var(--ink-soft); }
   }
-  @media (max-height:520px){ .finder{ position:static; } }
+  @media (max-height:520px){ .finder, .unit-head{ position:static; } .ask .cat{ display:none; } }
+  @media (max-width:350px){ h1{ font-size:17px; } .stats{ gap:10px; font-size:15px; } }
 
-  /* ---------- 寬螢幕：標示牆固定在左，路線在右 ---------- */
+  /* ---------- 寬螢幕：主選單移到左側 ---------- */
   @media (min-width:900px){
-    :root{ --gutter:36px; }
-    .layout{ display:grid; grid-template-columns:minmax(380px, 38%) minmax(0, 1fr); }
-    .wall{
-      position:sticky;
-      top:0;
-      height:100vh;
-      overflow-y:auto;
-      padding:40px 64px 32px 36px;
-      display:flex;
-      flex-direction:column;
-      justify-content:safe center;
-    }
-    .wall::after{ inset:0 0 0 auto; width:24px; height:auto; }
-    h1{ font-size:clamp(36px, 3.9vw, 58px); }
-    .sign{ flex:none; }
-    .sign-face{ min-height:240px; }
-    .sign-ja{ font-size:clamp(30px, 2.9vw, 42px); }
-    .sign-ja.is-long{ font-size:clamp(24px, 2.2vw, 32px); }
-    main{ max-width:860px; }
+    :root{ --bar:0px; --nav:0px; --gutter:24px; }
+    body{ display:grid; grid-template-columns:270px minmax(0, 1fr); padding:0; }
+    .bar{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:26px; height:100vh; padding:34px 20px; }
+    h1{ padding-left:12px; font-size:29px; }
+    .nav{ position:static; grid-template-columns:1fr; padding:0; border:0; background:none; }
+    .nav a{ flex-direction:row; justify-content:flex-start; gap:14px; padding:0 14px; color:var(--ink); font-size:18px; }
+    .nav a[aria-current]{ background:var(--paper); }
+    .nav a:not([aria-current]):hover{ background:rgba(255,255,255,.4); }
+    .stats{ order:3; flex-direction:column; gap:10px; margin-top:auto; padding-left:14px; }
+    .stats .unit-word{ display:inline; }
+    main{ padding-bottom:40px; }
+    .finder{ padding-top:16px; }
     .tabs{ flex-wrap:wrap; }
-    .say .ja{ font-size:22px; }
+    .sign-face{ min-height:280px; }
+    .sign-ja{ font-size:42px; }
+    .sign-ja.is-long{ font-size:33px; }
+    .lesson-top{ padding-top:28px; }
+    .lesson-foot > div{ display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:64px; }
+    .verdict{ flex:1; }
+    .verdict:not(:empty){ padding-bottom:0; }
+    .lesson-foot .btn{ width:auto; min-width:170px; }
+    .lesson-foot .btn + .btn{ margin-top:0; }
   }
-
-  @media (prefers-reduced-motion:reduce){
-    *, *::before, *::after{ animation:none !important; transition:none !important; }
-  }
+  @media (prefers-reduced-motion:reduce){ *, *::before, *::after{ animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
-<div class="layout">
+<header class="bar">
+  <h1>旅日會話手帳</h1>
+  <ul class="stats">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-2.5 1-4 2.5-5.5 0 2 .8 3 1.7 3.3C9.8 8 10 4.5 12 2z" fill="#d2320a"/><path d="M12 13c.6 1.6 2.4 2.2 2.4 4.2a2.4 2.4 0 0 1-4.8 0c0-1.8 1.6-2.4 2.4-4.2z" fill="#ffd200"/></svg><span id="streak"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#262b38" stroke-width="2.4"/><path d="m7.5 12.3 3 3 6-6.5" fill="none" stroke="#262b38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="stamp-count"></span></li>
+  </ul>
+  <nav class="nav" aria-label="主選單">
+    <a href="#learn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.4"/></svg>學習</a>
+    <a href="#phrases"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>短句</a>
+    <a href="#draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M3 11.5h18M8 16v4.5M16 16v4.5"/></svg>抽一句</a>
+  </nav>
+</header>
 
-  <header class="wall">
-    <h1>旅日會話手帳</h1>
-    <p class="lead">出發前練習，到了日本點一下就唸給對方聽。</p>
+<main>
+  <div class="view" id="view-learn"></div>
 
+  <div class="view" id="view-phrases" hidden>
+    <div class="progress">
+      <p id="progress-text"></p>
+      <div class="strip" id="strip" aria-hidden="true"></div>
+    </div>
+    <div class="finder">
+      <div class="search"><input type="search" id="search" placeholder="搜尋中文、日文或羅馬拼音" aria-label="搜尋短句" autocomplete="off"></div>
+      <div class="tabs" id="tabs" role="group" aria-label="分類"></div>
+    </div>
+    <div class="routes" id="routes"></div>
+    <div class="empty" id="empty" hidden>
+      <p id="empty-text"></p>
+      <button class="btn" id="clear-btn" type="button">顯示全部短句</button>
+    </div>
+    <footer class="note">
+      <p>點短句可以聽發音。聲音由裝置內建的日文語音產生，和真人略有不同。</p>
+      <p>學完一課會自動蓋章，也可以在這裡自己蓋。進度會保存在此裝置上，開啟過一次後，沒有網路也能使用。</p>
+    </footer>
+  </div>
+
+  <div class="view draw" id="view-draw" hidden>
+    <h2>抽一句，說說看</h2>
     <section class="sign" id="sign" aria-label="練習看板">
       <div class="sign-face" id="sign-face" aria-live="polite">
         <span class="no" id="sign-no"></span>
@@ -396,38 +546,25 @@
         <button class="way" id="next-btn" type="button"><span lang="ja"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0v12l10-6z"/></svg></button>
       </div>
     </section>
-
-    <div class="wall-actions">
-      <button class="btn btn-main" id="draw-btn" type="button">抽一句</button>
+    <div class="draw-actions">
       <button class="btn" id="replay-btn" type="button">聽發音</button>
+      <button class="btn btn-main" id="draw-btn" type="button">抽一句</button>
     </div>
+  </div>
+</main>
 
-    <div class="progress">
-      <p id="progress-text"></p>
-      <div class="strip" id="strip" aria-hidden="true"></div>
-    </div>
-  </header>
-
-  <main id="main">
-    <div class="finder">
-      <div class="search"><input type="search" id="search" placeholder="搜尋中文、日文或羅馬拼音" aria-label="搜尋短句" autocomplete="off"></div>
-      <div class="tabs" id="tabs" role="group" aria-label="分類"></div>
-    </div>
-
-    <div class="routes" id="routes"></div>
-
-    <div class="empty" id="empty" hidden>
-      <p id="empty-text"></p>
-      <button class="btn" id="clear-btn" type="button">顯示全部短句</button>
-    </div>
-
-    <footer class="note">
-      <p>點短句可以聽發音。聲音由裝置內建的日文語音產生，和真人略有不同。</p>
-      <p>練熟了就蓋章，進度會保存在此裝置上。開啟過一次後，沒有網路也能使用。</p>
-    </footer>
-  </main>
-
-</div>
+<dialog class="lesson" id="lesson" aria-labelledby="lesson-title">
+  <div class="lesson-top" id="lesson-top">
+    <button class="icon-btn" id="quit-btn" type="button" aria-label="離開這一課"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="meter" id="meter" role="progressbar" aria-label="這一課的進度" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  </div>
+  <div class="lesson-body" id="lesson-body"></div>
+  <div class="lesson-foot" id="lesson-foot"><div>
+    <div class="verdict" id="verdict" role="status"></div>
+    <button class="btn btn-main" id="act-btn" type="button"></button>
+    <button class="btn" id="leave-btn" type="button" hidden>離開</button>
+  </div></div>
+</dialog>
 
 <script>
 (function(){
@@ -568,28 +705,68 @@
     {id:59,cat:'EM', ja:'病院はどこですか？', ro:'Byouin wa doko desu ka?', zh:'醫院在哪裡？'},
   ];
 
-  // 每條路線依原本順序編站號
-  const LINES = CATS.map(cat => ({
-    ...cat,
-    color: `var(--line-${cat.code.toLowerCase()})`,
-    stops: PHRASES.filter(p => p.cat === cat.code),
-  }));
+  // 每條路線依原本順序編站號，並切成每課最多 5 句
+  const LESSON_SIZE = 5;
+  const LINES = CATS.map(cat => {
+    const stops = PHRASES.filter(p => p.cat === cat.code);
+    stops.forEach((p, i) => { p.no = String(i + 1).padStart(2, '0'); });
+    const line = { ...cat, color: `var(--line-${cat.code.toLowerCase()})`, stops };
+    const count = Math.ceil(stops.length / LESSON_SIZE);
+    line.lessons = Array.from({ length: count }, (_, i) => ({
+      line,
+      index: i,
+      phrases: stops.slice(Math.round(i * stops.length / count), Math.round((i + 1) * stops.length / count)),
+    }));
+    return line;
+  });
+  const LESSONS = LINES.flatMap(line => line.lessons);
   const lineByCode = Object.fromEntries(LINES.map(line => [line.code, line]));
-  LINES.forEach(line => line.stops.forEach((p, i) => { p.no = String(i + 1).padStart(2, '0'); }));
   const phraseById = new Map(PHRASES.map(p => [p.id, p]));
 
   let currentCat = 'ALL';
   let query = '';
   let stamped = new Set();
-  let current = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+  let streak = { last: '', count: 0 };
   const canSpeak = 'speechSynthesis' in window;
 
   const $ = id => document.getElementById(id);
-  const signEl = $('sign'), faceEl = $('sign-face'), prevBtn = $('prev-btn'), nextBtn = $('next-btn');
-  const tabsEl = $('tabs'), routesEl = $('routes'), emptyEl = $('empty'), searchEl = $('search'), stripEl = $('strip');
+  const pickOne = list => list[Math.floor(Math.random() * list.length)];
+  function shuffle(list){
+    const a = [...list];
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
 
-  const speakerSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.7 5.5a9 9 0 0 1 0 13"/></svg>';
+  const speakerSvg = '<svg class="speaker" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.7 5.5a9 9 0 0 1 0 13"/></svg>';
+  const speakerIcon = canSpeak ? speakerSvg : '';
+  const checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
   const noHtml = p => `<b>${p.cat}</b><i>${p.no}</i>`;
+  const tiltOf = p => (p.id * 7) % 25 - 14; // 每個印章角度略有不同，但固定不變
+
+  /* ---------- 站長貓 ---------- */
+  const CAT_FACES = {
+    normal: '<circle cx="45" cy="62" r="4.5"/><circle cx="75" cy="62" r="4.5"/><path class="l" d="M54 73q3 4 6 0q3 4 6 0"/>',
+    happy:  '<path class="l" d="M39 64q6-8 12 0M69 64q6-8 12 0"/><path d="M52 72h16q-1 11-8 11t-8-11z" fill="#c8323c"/>',
+    sad:    '<circle cx="45" cy="65" r="4.5"/><circle cx="75" cy="65" r="4.5"/><path class="l" d="M38 56l11-4M82 56l-11-4M54 78q6-6 12 0"/>',
+  };
+  const catSvg = mood => `
+    <svg class="cat" viewBox="0 0 120 124" aria-hidden="true" fill="#262b38">
+      <path d="M26 124c0-24 14-34 34-34s34 10 34 34z" fill="#2f3f7a"/>
+      <path d="M50 92l10 12 10-12z" fill="#fff"/><circle cx="60" cy="114" r="3.2" fill="#ffd200"/>
+      <g stroke="#262b38" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M23 56 19 21l27 15z" fill="#fff"/><path d="M97 56l4-35-27 15z" fill="#f0a03c"/>
+        <ellipse cx="60" cy="64" rx="41" ry="31" fill="#fff"/>
+      </g>
+      <path d="M81 38.5c10 4 17 13 18 23-10 1-19-9-18-23z" fill="#f0a03c"/>
+      <ellipse cx="35" cy="73" rx="6" ry="4" fill="#ffc2b8"/><ellipse cx="85" cy="73" rx="6" ry="4" fill="#ffc2b8"/>
+      <path d="M37 38c-1-20 8-28 23-28s24 8 23 28q-23-9-46 0z" fill="#2f3f7a"/>
+      <path d="M36.5 41q23.5-10 47 0l-.5-9q-23-9-46 0z" fill="#ffd200"/>
+      <path d="M40 42q20-9 40 0-20 8-40 0z"/><circle cx="60" cy="21" r="5" fill="#ffd200"/>
+      <g class="face">${CAT_FACES[mood].replaceAll('class="l"', 'fill="none" stroke="#262b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"')}</g>
+    </svg>`;
 
   /* ---------- 發音 ---------- */
   function speak(text, btn){
@@ -607,42 +784,340 @@
       window.speechSynthesis.speak(u);
     }catch(e){ clear(); }
   }
+  // 沒有日文語音的裝置不出聽力題
+  const hasJapaneseVoice = () => canSpeak && window.speechSynthesis.getVoices().some(v => /^ja/i.test(v.lang));
+  if(canSpeak) window.speechSynthesis.getVoices(); // 部分瀏覽器要先問一次才會載入清單
 
   /* ---------- 進度 ---------- */
   // GitHub Pages 上同一帳號的網站共用 localStorage，所以名稱要帶專案前綴
-  const STORAGE_KEY = 'japan-travel-phrases:stamped';
+  const STAMP_KEY = 'japan-travel-phrases:stamped';
+  const STREAK_KEY = 'japan-travel-phrases:streak';
 
+  function load(key){
+    try{ return JSON.parse(localStorage.getItem(key)); }catch(e){ return null; }
+  }
+  function save(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){ /* 無痕模式或空間不足時不保存 */ }
+  }
   function loadProgress(){
-    try{
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if(!Array.isArray(saved)) return;
-      stamped = new Set(saved.filter(id => phraseById.has(id)));
-    }catch(e){ /* 無法讀取時從零開始 */ }
+    const ids = load(STAMP_KEY);
+    if(Array.isArray(ids)) stamped = new Set(ids.filter(id => phraseById.has(id)));
+    const saved = load(STREAK_KEY);
+    if(saved && typeof saved.last === 'string' && Number.isInteger(saved.count) && saved.count > 0) streak = saved;
+  }
+  const saveStamps = () => save(STAMP_KEY, Array.from(stamped));
+
+  function dayKey(offset = 0){
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  // 今天還沒練習時，昨天的紀錄仍然算數
+  const streakNow = () => [dayKey(), dayKey(-1)].includes(streak.last) ? streak.count : 0;
+  function markToday(){
+    if(streak.last === dayKey()) return;
+    streak = { last: dayKey(), count: streakNow() + 1 };
+    save(STREAK_KEY, streak);
   }
 
-  function saveProgress(){
-    try{
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(stamped)));
-    }catch(e){ /* 無痕模式或空間不足時不保存 */ }
-  }
-
-  const doneIn = line => line.stops.filter(p => stamped.has(p.id)).length;
+  const doneIn = phrases => phrases.filter(p => stamped.has(p.id)).length;
+  const isDone = lesson => doneIn(lesson.phrases) === lesson.phrases.length;
 
   function renderProgress(){
+    $('streak').textContent = `${streakNow()} 天`;
+    $('streak').parentElement.setAttribute('aria-label', `連續練習 ${streakNow()} 天`);
+    $('stamp-count').textContent = `${stamped.size} 章`;
+    $('stamp-count').parentElement.setAttribute('aria-label', `已蓋 ${stamped.size} 個印章`);
     $('progress-text').textContent = `已蓋 ${stamped.size} / ${PHRASES.length} 個印章`;
     LINES.forEach((line, i) => {
-      const done = doneIn(line);
-      stripEl.children[i].style.setProperty('--done', `${done / line.stops.length * 100}%`);
-      const count = routesEl.querySelector(`[data-count="${line.code}"]`);
+      const done = doneIn(line.stops);
+      $('strip').children[i].style.setProperty('--done', `${done / line.stops.length * 100}%`);
+      const count = $('routes').querySelector(`[data-count="${line.code}"]`);
       if(count) count.textContent = `已蓋 ${done} / ${line.stops.length}`;
     });
   }
 
-  /* ---------- 站名標 ---------- */
+  /* ---------- 學習路線 ---------- */
+  const BENDS = [0, 52, 76, 52, 0, -52, -76, -52];
+  const NODE_GAP = 112;
+  const BUBBLE_GAP = 40; // 目前這一課上方要放「開始」
+
+  function renderLearn(){
+    const next = LESSONS.find(lesson => !isDone(lesson));
+    $('view-learn').innerHTML = LINES.map((line, unitIndex) => {
+      const side = unitIndex % 2 ? -1 : 1;
+      const nowAt = line.lessons.indexOf(next);
+      const points = line.lessons.map((_, i) => ({
+        x: 150 + side * BENDS[i % BENDS.length],
+        y: 35 + i * NODE_GAP + (nowAt >= 0 && i >= nowAt ? BUBBLE_GAP : 0),
+      }));
+      const rail = points.slice(1).map((b, i) => {
+        const a = points[i], mid = (a.y + b.y) / 2;
+        return `<path class="${isDone(line.lessons[i]) ? 'is-done' : ''}" d="M${a.x} ${a.y}C${a.x} ${mid} ${b.x} ${mid} ${b.x} ${b.y}"/>`;
+      }).join('');
+      const nodes = line.lessons.map((lesson, i) => {
+        const { x, y } = points[i];
+        const done = isDone(lesson), now = lesson === next;
+        const at = `left:${x}px;top:${y}px`;
+        const state = done ? '已完成，再練一次' : now ? '接著學這一課' : '尚未完成';
+        return `
+          ${now ? `<span class="node-bubble" style="${at}" aria-hidden="true">開始</span>` : ''}
+          ${now ? `<div class="cat-spot">${catSvg('normal').replace('class="cat"', `class="cat" style="left:${x > 150 ? x - 122 : x + 122}px;top:${y}px"`)}</div>` : ''}
+          <li><button class="node ${done ? 'is-done' : ''} ${now ? 'is-current' : ''}" type="button" style="${at}"
+            data-lesson="${LESSONS.indexOf(lesson)}" aria-label="${line.label}第 ${i + 1} 課，${lesson.phrases.length} 句，${state}">${done ? checkSvg : i + 1}</button></li>`;
+      }).join('');
+      const doneCount = line.lessons.filter(isDone).length;
+      return `
+        <section class="unit" style="--line:${line.color}">
+          <div class="unit-head">
+            <div><h2>${line.label}</h2><p>${doneCount === line.lessons.length ? '全部完成' : `完成 ${doneCount} / ${line.lessons.length} 課`}</p></div>
+            <a href="#phrases" data-browse="${line.code}" aria-label="看${line.label}的所有短句">看短句</a>
+          </div>
+          <ol class="path" style="height:${points[points.length - 1].y + 35}px">
+            <svg class="rail" aria-hidden="true">${rail}</svg>${nodes}
+          </ol>
+        </section>`;
+    }).join('');
+  }
+
+  $('view-learn').addEventListener('click', (e) => {
+    const node = e.target.closest('.node');
+    const browse = e.target.closest('[data-browse]');
+    if(node) openLesson(LESSONS[Number(node.dataset.lesson)]);
+    if(browse){
+      query = $('search').value = '';
+      selectCat(browse.dataset.browse);
+    }
+  });
+
+  /* ---------- 上課 ---------- */
+  const lessonEl = $('lesson'), bodyEl = $('lesson-body'), footEl = $('lesson-foot'), actBtn = $('act-btn');
+  let run = null; // 進行中的課
+
+  const optionZh = p => p.zh.replace('，注意發音變化', '');
+  const tokensOf = p => p.ro.replace(/[?,!]/g, '').toLowerCase().split(' ');
+  const canOrder = p => !/[〇/]/.test(p.ro) && tokensOf(p).length >= 3;
+
+  function buildQuestions(lesson){
+    const listening = hasJapaneseVoice();
+    const second = shuffle(lesson.phrases).map((p, i) => ({
+      p,
+      type: canOrder(p) && i % 2 === 0 ? 'order' : listening && i % 3 !== 2 ? 'listen' : 'recall',
+    }));
+    return [...shuffle(lesson.phrases).map(p => ({ p, type: 'meaning' })), ...second];
+  }
+
+  function openLesson(lesson){
+    const questions = buildQuestions(lesson);
+    run = { lesson, queue: questions, total: questions.length, solved: 0, missed: new Set(), stage: 'intro', answer: null };
+    lessonEl.style.setProperty('--line', lesson.line.color);
+    history.pushState(null, '', '#lesson'); // 讓手機的返回手勢先回到路線，而不是離開網站
+    lessonEl.showModal();
+    renderIntro();
+  }
+
+  function setFoot({ label, disabled = false, tone = '', verdict = '', leave = false }){
+    footEl.className = `lesson-foot ${tone && 'is-' + tone}`;
+    $('verdict').innerHTML = verdict;
+    actBtn.className = `btn ${tone ? 'btn-' + tone : 'btn-main'}`;
+    actBtn.textContent = label;
+    actBtn.disabled = disabled;
+    $('leave-btn').hidden = !leave;
+  }
+
+  function setBody(html){
+    bodyEl.innerHTML = html;
+    bodyEl.scrollTop = 0;
+    const percent = Math.round(run.solved / run.total * 100);
+    $('meter').firstElementChild.style.width = `${percent}%`;
+    $('meter').setAttribute('aria-valuenow', percent);
+    $('lesson-top').hidden = run.stage === 'done';
+    const title = bodyEl.querySelector('h2');
+    title.id = 'lesson-title';
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
+
+  // 喇叭跟最後一個字綁在一起，避免單獨換到下一行
+  const phraseHtml = p => `<span class="ja" lang="ja">${p.ja.slice(0, -1)}<i class="tail">${p.ja.slice(-1)}${speakerIcon}</i></span><span class="ro" lang="ja-Latn">${p.ro}</span>`;
+
+  function renderIntro(){
+    const { lesson } = run;
+    setBody(`
+      <h2>先認識這 ${lesson.phrases.length} 句</h2>
+      <ul class="intro">${lesson.phrases.map(p => `
+        <li><button class="say" type="button" data-say="${p.id}" ${canSpeak ? '' : 'disabled'}>${phraseHtml(p)}<span class="zh">${p.zh}</span></button></li>`).join('')}
+      </ul>`);
+    setFoot({ label: '開始答題' });
+  }
+
+  const TITLES = {
+    meaning: '這句話是什麼意思？',
+    recall: '日文要怎麼說？',
+    listen: '你聽到哪一句？',
+    order: '把發音排成正確順序',
+  };
+
+  function renderQuestion(){
+    const q = run.queue[0], { p, type } = q;
+    run.stage = 'question';
+    run.answer = type === 'order' ? [] : null;
+    const bubble = {
+      meaning: `<button class="bubble" type="button" data-say="${p.id}" ${canSpeak ? '' : 'disabled'}>${phraseHtml(p)}</button>`,
+      recall: `<div class="bubble"><span class="zh">${p.zh}</span></div>`,
+      listen: `<button class="bubble" type="button" data-say="${p.id}"><span class="big">${speakerSvg}再聽一次</span></button>`,
+      order: `<div class="bubble"><span class="ja" lang="ja">${p.ja}</span><span class="zh">${p.zh}</span></div>`,
+    }[type];
+
+    let answers;
+    if(type === 'order'){
+      const tokens = tokensOf(p);
+      let mixed = shuffle(tokens);
+      for(let i = 0; i < 9 && mixed.join() === tokens.join(); i++) mixed = shuffle(tokens);
+      q.tokens = mixed;
+      answers = `
+        <div class="slots" id="slots" role="group" aria-label="你的答案"></div>
+        <div class="bank" role="group" aria-label="可用的音">${mixed.map((t, i) => `<button class="token" type="button" lang="ja-Latn" data-token="${i}">${t}</button>`).join('')}</div>`;
+    }else{
+      const others = shuffle(lineByCode[p.cat].stops.filter(o => o !== p)).slice(0, 3);
+      answers = `<div class="options" role="group" aria-label="選項">${shuffle([p, ...others]).map((o, i) => `
+        <button class="option" type="button" data-option="${o.id}" aria-pressed="false"><kbd aria-hidden="true">${i + 1}</kbd>
+          <span>${type === 'meaning' ? optionZh(o) : `<span lang="ja">${o.ja}</span><small lang="ja-Latn">${o.ro}</small>`}</span></button>`).join('')}</div>`;
+    }
+    setBody(`<h2>${TITLES[type]}</h2><div class="ask">${catSvg('normal')}${bubble}</div>${answers}`);
+    setFoot({ label: '檢查', disabled: true });
+    if(type === 'meaning' || type === 'listen') speak(p.ja, bodyEl.querySelector('.bubble'));
+  }
+
+  function renderSlots(){
+    const { tokens } = run.queue[0];
+    $('slots').innerHTML = run.answer.map(i => `<button class="token" type="button" lang="ja-Latn" data-undo="${i}">${tokens[i]}</button>`).join('');
+    bodyEl.querySelectorAll('[data-token]').forEach(btn => btn.classList.toggle('is-used', run.answer.includes(Number(btn.dataset.token))));
+    actBtn.disabled = run.answer.length !== tokens.length;
+  }
+
+  function check(){
+    const q = run.queue.shift(), { p, type } = q;
+    const right = type === 'order'
+      ? run.answer.map(i => q.tokens[i]).join(' ') === tokensOf(p).join(' ')
+      : run.answer === p.id;
+    run.stage = 'checked';
+    if(right) run.solved++;
+    else{
+      run.missed.add(`${p.id}-${type}`);
+      run.queue.push(q); // 答錯的題目最後再出現一次
+    }
+    bodyEl.querySelectorAll('.option, .token').forEach(btn => { btn.disabled = true; });
+    bodyEl.querySelectorAll('.option').forEach(btn => {
+      const id = Number(btn.dataset.option);
+      btn.classList.toggle('is-right', id === p.id);
+      btn.classList.toggle('is-wrong', !right && id === run.answer);
+    });
+    bodyEl.querySelector('.ask .cat').outerHTML = catSvg(right ? 'happy' : 'sad');
+    const meaning = `<p><span lang="ja">${p.ja}</span>（<span lang="ja-Latn">${p.ro}</span>）</p><p>${p.zh}</p>`;
+    setFoot({
+      label: '繼續',
+      tone: right ? 'ok' : 'bad',
+      verdict: right ? `<p class="head">答對了！</p>${type === 'meaning' ? '' : meaning}` : `<p class="head">正確答案是</p>${meaning}`,
+    });
+    const percent = run.solved / run.total * 100;
+    $('meter').firstElementChild.style.width = `${percent}%`;
+    if(type === 'recall' || type === 'order' || !right) speak(p.ja);
+    actBtn.focus({ preventScroll: true });
+  }
+
+  function finish(){
+    const { lesson, total, missed } = run;
+    run.stage = 'done';
+    lesson.phrases.forEach(p => stamped.add(p.id));
+    saveStamps();
+    markToday();
+    setBody(`
+      <div class="result">
+        ${catSvg('happy')}
+        <h2>${lesson.line.label}第 ${lesson.index + 1} 課完成！</h2>
+        <p>這 ${lesson.phrases.length} 句都蓋好章了。</p>
+        <div class="result-stamps" aria-hidden="true">${lesson.phrases.map((p, i) => `<span class="stamp" lang="ja" style="--i:${i};--tilt:${tiltOf(p)}deg">${lesson.line.kanji}</span>`).join('')}</div>
+        <ul class="result-facts">
+          <li><b>${Math.round((total - missed.size) / total * 100)}%</b>一次答對</li>
+          <li><b>${streakNow()} 天</b>連續練習</li>
+        </ul>
+      </div>`);
+    setFoot({ label: '回到路線' });
+    renderProgress();
+    renderRoutes();
+    renderLearn();
+  }
+
+  function askToQuit(){
+    if(!run || run.stage === 'quitting') return;
+    if(run.stage === 'intro' || run.stage === 'done') return lessonEl.close();
+    run.back = { stage: run.stage, foot: [footEl.className, $('verdict').innerHTML, actBtn.className, actBtn.textContent, actBtn.disabled] };
+    run.stage = 'quitting';
+    setFoot({ label: '繼續練習', verdict: '<p class="head">要離開這一課嗎？</p><p>這次的答題進度不會保存。</p>', leave: true });
+    bodyEl.inert = true;
+    actBtn.focus({ preventScroll: true });
+  }
+
+  function resume(){
+    const [foot, verdict, cls, label, disabled] = run.back.foot;
+    run.stage = run.back.stage;
+    bodyEl.inert = false;
+    footEl.className = foot;
+    $('verdict').innerHTML = verdict;
+    actBtn.className = cls;
+    actBtn.textContent = label;
+    actBtn.disabled = disabled;
+    $('leave-btn').hidden = true;
+  }
+
+  actBtn.addEventListener('click', () => {
+    if(!run) return;
+    if(run.stage === 'intro') renderQuestion();
+    else if(run.stage === 'question') check();
+    else if(run.stage === 'checked') run.queue.length ? renderQuestion() : finish();
+    else if(run.stage === 'quitting') resume();
+    else lessonEl.close();
+  });
+  $('quit-btn').addEventListener('click', askToQuit);
+  $('leave-btn').addEventListener('click', () => lessonEl.close());
+  lessonEl.addEventListener('cancel', (e) => { e.preventDefault(); askToQuit(); });
+  lessonEl.addEventListener('close', () => {
+    run = null;
+    bodyEl.inert = false;
+    if(canSpeak) window.speechSynthesis.cancel();
+    if(location.hash === '#lesson') history.back(); else route();
+  });
+
+  bodyEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if(!btn || !run) return;
+    if(btn.dataset.say) speak(phraseById.get(Number(btn.dataset.say)).ja, btn);
+    if(run.stage !== 'question') return;
+    if(btn.dataset.option){
+      run.answer = Number(btn.dataset.option);
+      bodyEl.querySelectorAll('.option').forEach(o => o.setAttribute('aria-pressed', String(o === btn)));
+      actBtn.disabled = false;
+    }
+    if(btn.dataset.token){ run.answer.push(Number(btn.dataset.token)); renderSlots(); }
+    if(btn.dataset.undo){ run.answer = run.answer.filter(i => i !== Number(btn.dataset.undo)); renderSlots(); }
+  });
+  lessonEl.addEventListener('keydown', (e) => {
+    if(!run || run.stage !== 'question' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const option = bodyEl.querySelectorAll('.option')[Number(e.key) - 1];
+    if(option) option.click();
+    // 選好後按 Enter 直接檢查
+    if(e.key === 'Enter' && !actBtn.disabled && !e.target.closest('.token, .bubble, #quit-btn')){ e.preventDefault(); actBtn.click(); }
+  });
+
+  /* ---------- 抽一句 ---------- */
+  let current = pickOne(PHRASES);
+  const prevBtn = $('prev-btn'), nextBtn = $('next-btn'), faceEl = $('sign-face');
+
   function renderSign(){
     const line = lineByCode[current.cat];
     const at = line.stops.indexOf(current);
-    signEl.style.setProperty('--line', line.color);
+    $('sign').style.setProperty('--line', line.color);
     $('sign-no').innerHTML = noHtml(current);
     $('sign-ja').textContent = current.ja;
     $('sign-ja').classList.toggle('is-long', current.ja.length > 10);
@@ -670,12 +1145,13 @@
     if(p) showOnSign(p);
   }
 
-  function draw(){
-    const others = PHRASES.filter(p => p !== current);
-    showOnSign(others[Math.floor(Math.random() * others.length)]);
-  }
+  $('draw-btn').addEventListener('click', () => showOnSign(pickOne(PHRASES.filter(p => p !== current))));
+  $('replay-btn').addEventListener('click', () => speak(current.ja));
+  $('replay-btn').disabled = !canSpeak;
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
 
-  /* ---------- 路線 ---------- */
+  /* ---------- 短句 ---------- */
   function matchesQuery(p){
     const q = query.toLowerCase();
     return !q || [p.ja, p.ro, p.zh].some(text => text.toLowerCase().includes(q));
@@ -683,17 +1159,12 @@
 
   function stopHtml(p, line){
     const on = stamped.has(p.id);
-    const tilt = (p.id * 7) % 25 - 14; // 每個印章角度略有不同，但固定不變
     return `
       <li class="stop ${on ? 'is-stamped' : ''}">
         <span class="no" aria-hidden="true">${noHtml(p)}</span>
-        <button class="say" type="button" data-say="${p.id}" ${canSpeak ? '' : 'disabled'}>
-          <span class="ja" lang="ja">${p.ja}${canSpeak ? speakerSvg : ''}</span>
-          <span class="ro" lang="ja-Latn">${p.ro}</span>
-          <span class="zh">${p.zh}</span>
-        </button>
+        <button class="say" type="button" data-say="${p.id}" ${canSpeak ? '' : 'disabled'}>${phraseHtml(p)}<span class="zh">${p.zh}</span></button>
         <span class="stamp-btn-wrap">
-          <button class="stamp-btn ${on ? 'stamped' : ''}" type="button" data-stamp="${p.id}" style="--tilt:${tilt}deg" aria-pressed="${on}" aria-label="蓋章：${p.zh}">
+          <button class="stamp-btn ${on ? 'stamped' : ''}" type="button" data-stamp="${p.id}" style="--tilt:${tiltOf(p)}deg" aria-pressed="${on}" aria-label="蓋章：${p.zh}">
             <span class="todo">蓋章</span><span class="done" lang="ja">${line.kanji}</span>
           </button>
         </span>
@@ -702,7 +1173,7 @@
 
   function renderRoutes(){
     let total = 0;
-    routesEl.innerHTML = LINES
+    $('routes').innerHTML = LINES
       .filter(line => currentCat === 'ALL' || line.code === currentCat)
       .map(line => {
         const stops = line.stops.filter(matchesQuery);
@@ -713,7 +1184,7 @@
             <ol>${stops.map(p => stopHtml(p, line)).join('')}</ol>
           </section>` : '';
       }).join('');
-    emptyEl.hidden = total > 0;
+    $('empty').hidden = total > 0;
     if(!total){
       const where = currentCat === 'ALL' ? '' : `「${lineByCode[currentCat].label}」裡`;
       $('empty-text').textContent = `${where}找不到「${query}」。換個說法，或用羅馬拼音搜尋看看。`;
@@ -723,11 +1194,9 @@
 
   function selectCat(code){
     currentCat = code;
-    tabsEl.querySelectorAll('.tab').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.code === code)));
+    $('tabs').querySelectorAll('.tab').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.code === code)));
     renderRoutes();
-    // 已經往下捲時，回到這條路線的起點
-    const mainTop = $('main').getBoundingClientRect().top + window.scrollY;
-    if(window.scrollY > mainTop) window.scrollTo(0, mainTop);
+    window.scrollTo(0, 0);
   }
 
   function toggleStamp(btn){
@@ -739,44 +1208,70 @@
     btn.setAttribute('aria-pressed', String(on));
     btn.closest('.stop').classList.toggle('is-stamped', on);
     renderProgress();
-    saveProgress();
+    saveStamps();
   }
 
-  /* ---------- 事件 ---------- */
-  routesEl.addEventListener('click', (e) => {
+  $('routes').addEventListener('click', (e) => {
     const say = e.target.closest('.say');
     const stamp = e.target.closest('.stamp-btn');
     if(say) speak(phraseById.get(Number(say.dataset.say)).ja, say);
     if(stamp) toggleStamp(stamp);
   });
-  tabsEl.addEventListener('click', (e) => {
+  $('tabs').addEventListener('click', (e) => {
     const tab = e.target.closest('.tab');
     if(!tab) return;
     selectCat(tab.dataset.code);
-    tab.scrollIntoView({ block:'nearest', inline:'center' });
+    tab.scrollIntoView({ block: 'nearest', inline: 'center' });
   });
-  searchEl.addEventListener('input', () => {
-    query = searchEl.value.trim();
+  $('search').addEventListener('input', () => {
+    query = $('search').value.trim();
     renderRoutes();
   });
   $('clear-btn').addEventListener('click', () => {
-    query = searchEl.value = '';
+    query = $('search').value = '';
     selectCat('ALL');
-    searchEl.focus();
+    $('search').focus();
   });
-  $('draw-btn').addEventListener('click', draw);
-  $('replay-btn').addEventListener('click', () => speak(current.ja));
-  prevBtn.addEventListener('click', () => step(-1));
-  nextBtn.addEventListener('click', () => step(1));
+
+  /* ---------- 切換畫面 ---------- */
+  const VIEWS = ['learn', 'phrases', 'draw'];
+  let shown = '';
+
+  function route(){
+    if(run){
+      if(location.hash === '#lesson') return;
+      if(run.stage === 'done' || run.stage === 'intro') return lessonEl.close();
+      history.pushState(null, '', '#lesson');
+      return askToQuit();
+    }
+    const name = location.hash.slice(1);
+    const view = VIEWS.includes(name) ? name : 'learn';
+    if(view === shown && view !== 'learn') return;
+    const changed = view !== shown;
+    shown = view;
+    VIEWS.forEach(v => { $(`view-${v}`).hidden = v !== view; });
+    document.querySelectorAll('.nav a').forEach(a => {
+      if(a.hash === `#${view}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if(changed) window.scrollTo(0, 0);
+    if(view === 'learn'){
+      renderLearn();
+      const node = $('view-learn').querySelector('.is-current');
+      if(node && Number(node.dataset.lesson) > 0) node.scrollIntoView({ block: 'center' });
+    }
+  }
+  window.addEventListener('popstate', route);
 
   /* ---------- 啟動 ---------- */
-  tabsEl.innerHTML = '<button class="tab" type="button" data-code="ALL" aria-pressed="true"><span class="no" aria-hidden="true"><b>全</b></span>全部</button>'
+  $('tabs').innerHTML = '<button class="tab" type="button" data-code="ALL" aria-pressed="true"><span class="no" aria-hidden="true"><b>全</b></span>全部</button>'
     + LINES.map(line => `<button class="tab" type="button" data-code="${line.code}" aria-pressed="false" style="--line:${line.color}"><span class="no" aria-hidden="true"><b>${line.code}</b></span>${line.label}</button>`).join('');
-  stripEl.innerHTML = LINES.map(line => `<span style="--line:${line.color};--n:${line.stops.length}"></span>`).join('');
-  $('replay-btn').disabled = !canSpeak;
+  $('strip').innerHTML = LINES.map(line => `<span style="--line:${line.color};--n:${line.stops.length}"></span>`).join('');
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if(location.hash === '#lesson') history.replaceState(null, '', '#learn');
   loadProgress();
   renderSign();
   renderRoutes();
+  route();
 
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(() => { /* 不支援離線時仍可正常使用 */ });
