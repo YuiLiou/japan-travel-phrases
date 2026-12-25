@@ -4,9 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>旅日會話手帳｜Japan Travel Phrasebook</title>
+<meta name="description" content="上百句日本旅遊短句，分交通、餐廳、住宿、購物等 8 類，可聽發音、抽句練習、蓋章記錄進度，離線也能用。">
+<meta name="theme-color" content="#141f36">
+<link rel="canonical" href="https://yuiliou.github.io/japan-travel-phrases/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="旅日會話手帳｜Japan Travel Phrasebook">
+<meta property="og:description" content="上百句日本旅遊短句，分交通、餐廳、住宿、購物等 8 類，可聽發音、抽句練習、蓋章記錄進度，離線也能用。">
+<meta property="og:url" content="https://yuiliou.github.io/japan-travel-phrases/">
+<meta property="og:image" content="https://yuiliou.github.io/japan-travel-phrases/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
-
   :root{
     --indigo-900:#141f36;
     --indigo-800:#1c2c4c;
@@ -400,7 +416,8 @@
 
   <footer class="note">
     發音採用瀏覽器內建語音合成模擬，音色與真人發音略有差異，正式場合建議搭配真人發音再次確認。<br>
-    點右下角印章可標記「已練習」，進度會保存在此裝置上。
+    點右下角印章可標記「已練習」，進度會保存在此裝置上。<br>
+    開啟過一次後，沒有網路也能使用。
   </footer>
 
 </div>
@@ -576,21 +593,22 @@
     }catch(e){ /* speech synthesis unavailable */ }
   }
 
-  async function loadProgress(){
+  // GitHub Pages 上同一帳號的網站共用 localStorage，所以名稱要帶專案前綴
+  const STORAGE_KEY = 'japan-travel-phrases:stamped';
+
+  function loadProgress(){
     try{
-      if(!window.storage) return;
-      const res = await window.storage.get('stamped-phrases', false);
-      if(res && res.value){
-        JSON.parse(res.value).forEach(id => stamped.add(id));
-      }
-    }catch(e){ /* nothing saved yet */ }
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if(!Array.isArray(saved)) return;
+      const validIds = new Set(PHRASES.map(p => p.id));
+      stamped = new Set(saved.filter(id => validIds.has(id)));
+    }catch(e){ /* 無法讀取時從零開始 */ }
   }
 
-  async function saveProgress(){
+  function saveProgress(){
     try{
-      if(!window.storage) return;
-      await window.storage.set('stamped-phrases', JSON.stringify(Array.from(stamped)), false);
-    }catch(e){ /* best effort */ }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(stamped)));
+    }catch(e){ /* 無痕模式或空間不足時不保存 */ }
   }
 
   function renderTabs(){
@@ -692,12 +710,14 @@
     if(currentDraw) speak(currentDraw.ja);
   });
 
-  (async function init(){
-    await loadProgress();
-    renderTabs();
-    renderGrid();
-    renderProgress();
-  })();
+  loadProgress();
+  renderTabs();
+  renderGrid();
+  renderProgress();
+
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(() => { /* 不支援離線時仍可正常使用 */ });
+  }
 })();
 </script>
 </body>

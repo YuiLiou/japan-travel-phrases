@@ -1,0 +1,15 @@
+{
+  "name": "旅日會話手帳",
+  "short_name": "旅日手帳",
+  "description": "日本旅遊短句、發音與練習進度",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141f36",
+  "theme_color": "#141f36",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
